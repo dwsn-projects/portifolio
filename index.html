@@ -118,18 +118,13 @@
   <ul id="pList" role="listbox"></ul>
 </dialog>
 
-<aside class="editor" id="ed" hidden aria-label="Modo editor">
-  <div class="ed-h"><b>✎ Modo editor</b><button class="pill sq" id="edX" aria-label="Fechar editor">✕</button></div>
-  <p class="mut sm">As mudanças aparecem na hora e ficam salvas só neste navegador. Para publicar, baixe o <code>data.js</code>, substitua o arquivo do projeto e faça o deploy.</p>
-  <h4>Novo registro de hoje</h4>
-  <div class="row"><input type="date" id="dDate" aria-label="Data"><input id="dTags" placeholder="tags, separadas por vírgula" aria-label="Tags"></div>
-  <textarea id="dText" rows="2" placeholder="O que você estudou ou entregou hoje?" aria-label="Texto do registro"></textarea>
-  <button class="btn sm" id="dAdd">Adicionar ao diário</button>
-  <h4>Todos os dados (JSON)</h4>
-  <textarea id="jsonBox" spellcheck="false" aria-label="JSON dos dados"></textarea>
-  <div class="ed-err" id="edErr"></div>
-  <div class="row"><button class="btn sm" id="edApply">Aplicar</button><button class="btn sm" id="edDown">Baixar data.js</button><button class="btn ghost sm" id="edReset">Restaurar original</button></div>
+<aside class="editor" id="ed" hidden aria-label="Editor do portfólio">
+  <div class="ed-h"><b>✎ Editor</b><span class="mut sm" id="edStat"></span><button class="pill sq" id="edX" aria-label="Fechar editor">✕</button></div>
+  <div class="sl" id="edTabs"></div>
+  <div id="edBody" class="ed-body"></div>
+  <div class="ed-foot"><div class="ed-err" id="edErr"></div><div class="row"><button class="btn sm" id="edPub">Publicar no site</button><button class="btn ghost sm" id="edDown">Baixar data.js</button><button class="btn ghost sm" id="edReset">Descartar</button><button class="btn ghost sm" id="edOut">Sair</button></div></div>
 </aside>
+<dialog id="lg" aria-label="Entrar no editor"><form id="lgF" method="dialog"><h3 style="font-size:22px;margin-bottom:6px">Área do dono</h3><p class="mut sm">Digite a senha de edição.</p><input id="lgPw" type="password" autocomplete="current-password" aria-label="Senha" required><div class="ed-err" id="lgErr"></div><div class="row"><button class="btn sm" type="submit">Entrar</button><button class="btn ghost sm" type="button" id="lgX">Cancelar</button></div></form></dialog>
 
 <noscript><p style="padding:24px;text-align:center">Este portfólio precisa de JavaScript para exibir o conteúdo.</p></noscript>
 <script src="data.js"></script>

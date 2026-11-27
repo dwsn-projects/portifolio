@@ -2,9 +2,7 @@
    DATA.JS  ·  TODO O CONTEÚDO DO SITE MORA AQUI
    Edite os textos, salve e faça o deploy de novo. Nada mais precisa mudar.
 
-   Dica: dentro do site, abra  seu-site.vercel.app/#edit  para ativar o
-   "Modo editor" (botão ✎). Ele edita estes mesmos dados, mostra o resultado
-   na hora e baixa um data.js novo para você substituir este arquivo.
+   Dica: no site publicado, Ctrl+Shift+E abre o editor protegido por senha.
 
    Em textos, *palavra entre asteriscos* vira destaque colorido.
    ===================================================================== */

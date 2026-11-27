@@ -1,17 +1,25 @@
 # Portfólio · Dêivisson Nunes
+Site estático + 2 funções de API (`/api`). Todo o conteúdo fica em `data.js`.
 
-Site estático (sem build). Todo o conteúdo está em `data.js`.
+## Editar pelo site (protegido por senha)
+1. No site publicado, pressione **Ctrl+Shift+E** (ou clique 5x no © do rodapé).
+2. Entre com a senha, edite por formulários (perfil, projetos, habilidades, diário, trajetória) e clique **Publicar no site**.
+O site atualiza em ~1 minuto. A senha é verificada no servidor; sem ela ninguém publica nada.
 
-## Editar
-- Abra `data.js` e altere textos, projetos, skills, diário e links (e-mail, GitHub, LinkedIn, WhatsApp).
-- Ou abra `seu-site/#edit` para o **Modo editor** (botão ✎): edita ao vivo, adiciona registros ao diário e baixa um `data.js` novo para substituir o arquivo.
-- Troque os registros marcados `exemplo: true` do diário pelos seus.
-- Em cada projeto, preencha `metric` (ex.: `{ v: "−12 h", l: "por mês" }`), `link` e `demo` quando tiver.
+### Configuração única na Vercel (Project → Settings → Environment Variables)
+| Variável | Valor |
+|---|---|
+| `ADMIN_PASSWORD` | a senha que você escolher (longa) |
+| `GITHUB_TOKEN` | token fine-grained do GitHub com permissão **Contents: Read and write** só neste repositório |
+| `GITHUB_REPO` | `seu-usuario/nome-do-repositorio` |
+| `GITHUB_BRANCH` | (opcional) branch publicada; padrão = branch principal |
+| `GITHUB_PATH` | (opcional) caminho do arquivo; padrão `data.js` |
+Depois faça um novo deploy (Deployments → Redeploy). O repositório precisa estar conectado à Vercel (cada commit gera deploy).
 
-## Publicar na Vercel
-1. Pelo site: vercel.com/new → arraste esta pasta (ou envie ao GitHub e importe o repositório). Framework: "Other", sem build.
-2. Ou pelo terminal: `npx vercel --prod` dentro da pasta.
-Cada novo deploy (ou push no GitHub) atualiza o site.
+Sem essas variáveis o editor ainda serve para visualizar, e "Baixar data.js" gera o arquivo para você substituir manualmente.
+
+## Editar à mão
+Altere `data.js` e faça deploy. Preencha `metric`, `link` e `demo` dos projetos e troque os registros `exemplo: true` do diário.
 
 ## Atalhos
-Ctrl/Cmd + K: busca e comandos · Ctrl/Cmd + Shift + E: modo editor.
+Ctrl/Cmd+K: busca e comandos.
