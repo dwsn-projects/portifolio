@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dêivisson Nunes · Fiscal, Dados e Automação</title>
+<meta name="description" content="Analista Fiscal e Key-User SAP MM que constrói automações em Python. Portfólio interativo: projetos, evolução diária e laboratório de dados.">
+<meta name="theme-color" content="#070a12">
+<meta property="og:title" content="Dêivisson Nunes · Fiscal, Dados e Automação">
+<meta property="og:description" content="Portfólio interativo: projetos, evolução diária e laboratório de dados.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<a class="skip" href="#projetos">Pular para o conteúdo</a>
+
+<header class="nav" id="navbar">
+  <a class="brand" href="#inicio" data-go="inicio"><span class="mono">D</span><span id="brandName">Dêivisson</span></a>
+  <nav id="navLinks" aria-label="Seções"></nav>
+  <div class="nav-act">
+    <button class="pill" id="kBtn" aria-label="Abrir busca e comandos"><span>Buscar</span><kbd>Ctrl K</kbd></button>
+    <button class="pill sq" id="thm" aria-label="Alternar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
+    <button class="pill sq ed-only" id="edBtn" aria-label="Modo editor" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="hero wrap"></section>
+
+  <section id="projetos" class="wrap sec">
+    <div class="sh rv"><span class="kick">01 · Painel</span><h2>Projetos que viram <em>resultado</em></h2><p>Este portfólio funciona como um relatório de BI. Clique nos gráficos para filtrar os projetos.</p></div>
+    <div class="bento">
+      <div class="card kpi rv spot c-t"><b id="k1">0</b><span>anos de experiência fiscal</span></div>
+      <div class="card kpi rv spot c-y"><b id="k2">0</b><span>projetos no filtro atual</span></div>
+      <div class="card kpi rv spot c-r"><b id="k3">0</b><span>tecnologias no filtro atual</span></div>
+      <div class="card kpi rv spot c-v"><b id="k4">0</b><span>dias de evolução registrados</span></div>
+      <div class="card rv spot wide"><h3>Projetos por tecnologia</h3><div id="chTool"></div></div>
+      <div class="card rv spot wide"><h3>Projetos por área</h3><div class="don"><div id="donut" class="donut"></div><div class="lg" id="legend"></div></div></div>
+    </div>
+    <div class="filters rv"><div class="sl" id="sArea" role="group" aria-label="Filtrar por área"></div><div class="sl" id="sTool" role="group" aria-label="Filtrar por tecnologia"></div><button class="chip clr" id="clr">Limpar filtros</button></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="habilidades" class="wrap sec">
+    <div class="sh rv"><span class="kick">02 · Stack</span><h2>O que eu <em>domino</em></h2><p>Autoavaliação honesta. Clique em uma ferramenta para ver os projetos em que ela aparece.</p></div>
+    <div class="bento">
+      <div class="card rv spot wide"><h3>Radar de competências</h3><div id="radar" class="radar"></div></div>
+      <div class="card rv spot wide"><h3>Ferramentas</h3><div id="skT"></div><h3 class="gap">Domínio fiscal</h3><div id="skF"></div></div>
+    </div>
+  </section>
+
+  <section id="evolucao" class="wrap sec">
+    <div class="sh rv"><span class="kick">03 · Evolução</span><h2>Aprendendo <em>em público</em>, todo dia</h2><p>Cada quadrado é um dia com registro. A consistência é a minha habilidade mais difícil de copiar.</p></div>
+    <div class="bento">
+      <div class="card rv spot wide"><h3>Mapa de atividade (26 semanas)</h3><div id="heat" class="heat"></div><div class="heat-foot"><div id="streak" class="streak"></div><div class="scale">menos <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i> mais</div></div></div>
+      <div class="card rv spot wide"><h3>Últimos registros</h3><div id="feed" class="feed"></div></div>
+    </div>
+  </section>
+
+  <section id="lab" class="wrap sec">
+    <div class="sh rv"><span class="kick">04 · Laboratório</span><h2>Analise um CSV <em>agora</em></h2><p>Arraste um arquivo (ou use o exemplo). Tudo roda no seu navegador e nenhum dado é enviado.</p></div>
+    <div class="card rv spot">
+      <label class="drop" id="drop" for="file" tabindex="0">Solte o CSV aqui ou clique para escolher</label>
+      <input type="file" id="file" accept=".csv,.txt,.tsv" hidden>
+      <div class="row"><button class="btn ghost" id="demo">Usar dados de exemplo (notas fiscais)</button></div>
+    </div>
+    <div id="labOut" hidden>
+      <div class="bento">
+        <div class="card kpi spot c-t"><b id="l1">0</b><span>linhas</span></div>
+        <div class="card kpi spot c-y"><b id="l2">0</b><span>colunas</span></div>
+        <div class="card kpi spot c-r"><b id="l3">0%</b><span>células vazias</span></div>
+        <div class="card kpi spot c-v"><b id="l4">0</b><span>colunas numéricas</span></div>
+        <div class="card spot full"><h3>Insights automáticos</h3><ul id="ins" class="ins"></ul></div>
+        <div class="card spot full"><h3>Montar gráfico</h3>
+          <div class="row"><select id="cCat" aria-label="Agrupar por"></select><select id="cMet" aria-label="Métrica"></select><select id="cAgg" aria-label="Cálculo"><option value="sum">Soma</option><option value="avg">Média</option><option value="cnt">Contagem</option></select></div>
+          <div id="labChart"></div></div>
+        <div class="card spot full"><h3>Prévia e tipos de coluna</h3><div class="tbl" id="prev"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trajetoria" class="wrap sec">
+    <div class="sh rv"><span class="kick">05 · Trajetória</span><h2>De onde <em>vim</em></h2></div>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section id="contato" class="wrap sec">
+    <div class="sh rv"><span class="kick">06 · Contato</span><h2>Vamos <em>conversar</em></h2><p id="cSub"></p></div>
+    <div class="bento">
+      <div class="card rv spot wide">
+        <form id="frm">
+          <label for="fn">Seu nome</label><input id="fn" required autocomplete="name">
+          <label for="fe">Empresa ou vaga</label><input id="fe">
+          <label for="fm">Mensagem</label><textarea id="fm" rows="4" required></textarea>
+          <div class="row"><button class="btn" type="submit">Enviar por e-mail</button><button class="btn ghost" type="button" id="pdf">Salvar como PDF</button></div>
+        </form>
+      </div>
+      <div class="card rv spot wide"><h3>Links</h3><div class="row" id="links"></div><p class="mut" id="cLoc"></p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap"><span id="fYear"></span><span class="mut">Pressione <kbd>Ctrl K</kbd> para navegar por comandos</span></footer>
+
+<div class="tour" id="tour" role="dialog" aria-label="Tour para recrutadores"><p id="tTxt"></p><div class="row"><button class="btn sm" id="tNext">Próximo</button><button class="btn ghost sm" id="tEnd">Sair</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="dlg"><div id="dBody"></div><div class="row"><button class="btn" id="dClose">Fechar</button></div></dialog>
+
+<dialog id="pal" aria-label="Busca e comandos">
+  <input id="pIn" placeholder="Buscar projetos, seções e ações…" autocomplete="off" aria-label="Buscar">
+  <ul id="pList" role="listbox"></ul>
+</dialog>
+
+<aside class="editor" id="ed" hidden aria-label="Modo editor">
+  <div class="ed-h"><b>✎ Modo editor</b><button class="pill sq" id="edX" aria-label="Fechar editor">✕</button></div>
+  <p class="mut sm">As mudanças aparecem na hora e ficam salvas só neste navegador. Para publicar, baixe o <code>data.js</code>, substitua o arquivo do projeto e faça o deploy.</p>
+  <h4>Novo registro de hoje</h4>
+  <div class="row"><input type="date" id="dDate" aria-label="Data"><input id="dTags" placeholder="tags, separadas por vírgula" aria-label="Tags"></div>
+  <textarea id="dText" rows="2" placeholder="O que você estudou ou entregou hoje?" aria-label="Texto do registro"></textarea>
+  <button class="btn sm" id="dAdd">Adicionar ao diário</button>
+  <h4>Todos os dados (JSON)</h4>
+  <textarea id="jsonBox" spellcheck="false" aria-label="JSON dos dados"></textarea>
+  <div class="ed-err" id="edErr"></div>
+  <div class="row"><button class="btn sm" id="edApply">Aplicar</button><button class="btn sm" id="edDown">Baixar data.js</button><button class="btn ghost sm" id="edReset">Restaurar original</button></div>
+</aside>
+
+<noscript><p style="padding:24px;text-align:center">Este portfólio precisa de JavaScript para exibir o conteúdo.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
