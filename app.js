@@ -24,8 +24,9 @@ try { const s = JSON.parse(store.get("pf:data") || "null"); if (s && s.sig === S
 const persist = () => store.set("pf:data", JSON.stringify({ sig: SIG, data: D }));
 
 const F = { area: null, tool: null };
-const COL = ["#01b8aa", "#f2c811", "#fd625e", "#8b7bff", "#8ad4eb", "#ff9f5a"];
-const NAV = [["inicio", "Início"], ["projetos", "Projetos"], ["habilidades", "Stack"], ["evolucao", "Evolução"], ["lab", "Laboratório"], ["trajetoria", "Trajetória"], ["contato", "Contato"]];
+const COL = ["#3b82f6", "#7db4ff", "#f5b942", "#64748b", "#34d399", "#a5b4fc"];
+const NAV = [["inicio", "Início"], ["case", "Case"], ["sql", "SQL"], ["projetos", "Projetos"], ["habilidades", "Stack"], ["evolucao", "Evolução"], ["lab", "Laboratório"], ["contato", "Contato"]];
+const ALLSEC = ["valor", "trajetoria"];
 const areas = () => [...new Set(D.projects.map(p => p.area))];
 const allTools = () => [...new Set(D.projects.flatMap(p => p.tools))].sort((a, b) => a.localeCompare(b));
 const filtered = () => D.projects.filter(p => (!F.area || p.area === F.area) && (!F.tool || p.tools.includes(F.tool)));
@@ -66,6 +67,8 @@ function renderStatic() {
   const initials = me.name.split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const bars = (() => { const m = diaryMap(), d = new Date(), a = []; for (let i = 13; i >= 0; i--) { const x = new Date(d); x.setDate(d.getDate() - i); a.push(m[dkey(x)] || 0) } const mx = Math.max(1, ...a); return a.map(v => `<i style="height:${Math.max(8, v / mx * 100)}%;opacity:${v ? 1 : .25}"></i>`).join("") })();
   const tools = allTools(); const mq = tools.concat(tools).map(t => `<span>${esc(t)}</span>`).join("");
+  const tg = me.target || {};
+  const cv = me.cv ? `<a class="btn ghost" href="${esc(me.cv)}" download>Baixar currículo (PDF)</a>` : `<button class="btn ghost" id="cvBtn">Baixar currículo (PDF)</button>`;
   $("#inicio").innerHTML = `
     <div>
       <span class="eyebrow"><span class="dot"></span>${esc(me.status)}</span>
@@ -73,26 +76,35 @@ function renderStatic() {
       <p class="lead">${esc(me.bio)}</p>
       <div class="term" aria-hidden="true"><div class="term-h"><i></i><i></i><i></i></div><div class="term-b" id="typed"></div></div>
       <div class="cta">
-        <button class="btn" id="tourBtn">Sou recrutador: tour de 1 minuto →</button>
-        <button class="btn ghost" data-go="projetos">Ver projetos</button>
-        <button class="btn ghost" data-go="lab">Testar o laboratório</button>
+        <button class="btn" data-go="case">Ver case de análise →</button>
+        <button class="btn ghost" data-go="projetos">Projetos</button>
+        ${cv}
+        <button class="btn ghost" id="tourBtn">Tour de 1 minuto</button>
       </div>
       <div class="marquee" aria-hidden="true"><div>${mq}</div></div>
     </div>
     <div class="pcard"><div class="pc-in spot" id="pcIn">
-      <div class="avatar">${me.photo ? `<img src="${esc(me.photo)}" alt="Foto de ${esc(me.name)}">` : esc(initials)}</div>
-      <h2>${esc(me.name)}</h2><div class="role">${esc(me.role)}</div>
-      <div class="role" style="margin-top:6px">📍 ${esc(me.city)}</div>
-      <div class="pc-meta"><div><b>${years()}+</b><span>anos em fiscal</span></div><div><b>${streak()}</b><span>dias seguidos de registro</span></div></div>
+      <div class="pc-head"><div class="avatar">${me.photo ? `<img src="${esc(me.photo)}" alt="Foto de ${esc(me.name)}">` : esc(initials)}</div><div><h2>${esc(me.name)}</h2><div class="role">${esc(me.role)}</div></div></div>
+      <dl class="scan">
+        <div><dt>Busco</dt><dd>${esc(tg.role || "")}</dd></div>
+        <div><dt>Stack</dt><dd class="tg">${(tg.stack || []).map(t => `<span>${esc(t)}</span>`).join("")}</dd></div>
+        <div><dt>Onde</dt><dd>${esc(tg.where || me.city)}</dd></div>
+        <div><dt>Experiência</dt><dd>${years()}+ anos com dados fiscais e SAP</dd></div>
+      </dl>
       <div class="spark" title="Atividade dos últimos 14 dias">${bars}</div>
+      <div class="role" style="margin-top:6px">${streak()} dia(s) seguido(s) de estudo registrado</div>
     </div></div>`;
   startTyping();
   $("#tourBtn").onclick = () => tour(0);
+  const cb = $("#cvBtn"); if (cb) cb.onclick = () => print();
   tiltCard();
 
   $("#cSub").textContent = me.status + ". Respondo rápido.";
   $("#cLoc").textContent = me.city + ", Brasil.";
   $("#fYear").textContent = `© ${new Date().getFullYear()} ${me.name}`;
+
+  $("#valBento").innerHTML = (D.value || []).map((v, i) => `<div class="card rv spot val"><span class="num">0${i + 1}</span><h3>${esc(v.t)}</h3><p>${esc(v.x)}</p></div>`).join("");
+  $("#steps").innerHTML = (D.process || []).map((x, i) => `<li><b>${i + 1}</b><span>${esc(x)}</span></li>`).join("");
 
   /* skills */
   const skRows = (list, link) => list.map(([n, v]) => `<${link ? "button" : "div"} class="sk ${link ? "" : "static"}" ${link ? `data-sk="${esc(n)}" title="Ver projetos com ${esc(n)}"` : ""}><span>${esc(n)}</span><span class="tr"><span class="f" style="width:${+v || 0}%"></span></span><b>${+v || 0}%</b></${link ? "button" : "div"}>`).join("");
@@ -110,6 +122,76 @@ function renderStatic() {
   const L = [["GitHub", me.github], ["LinkedIn", me.linkedin], ["E-mail", me.email && "mailto:" + me.email], ["WhatsApp", me.whatsapp && "https://wa.me/" + String(me.whatsapp).replace(/\D/g, "")]].filter(x => x[1]);
   $("#links").innerHTML = L.map(([n, u]) => `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("") || '<span class="mut">Preencha seus links em data.js (campo "me") para exibi-los aqui.</span>';
   observe();
+}
+
+const brlc = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 });
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+function demoRows() {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const f = ["Petrobras", "Shell", "Ipiranga", "Raízen", "Vibra"], u = ["BA", "SE", "PE", "AL"], p = ["Diesel S10", "Gasolina", "Lubrificante", "Aditivo"], R = [];
+  for (let i = 0; i < 120; i++) { const v = +(rnd() * 9000 + 500).toFixed(2); R.push({ f: f[i * 7 % 5], u: u[i * 3 % 4], p: p[i * 5 % 4], v, i: +(v * .18).toFixed(2) }) }
+  return R;
+}
+function renderCase() {
+  const c = D.case, el = $("#case"); if (!c) { el.hidden = true; return } el.hidden = false;
+  $("#caseT").textContent = c.title; $("#caseQ").textContent = c.question; $("#caseN").textContent = c.note || "";
+  const ALL = demoRows(), ufs = [...new Set(ALL.map(r => r.u))].sort();
+  chips($("#caseF"), ufs, "cuf", "UF");
+  const R = F.cuf ? ALL.filter(r => r.u === F.cuf) : ALL;
+  const grp = (rows, k) => { const o = {}; rows.forEach(r => { const x = o[r[k]] = o[r[k]] || { n: 0, v: 0, i: 0 }; x.n++; x.v += r.v; x.i += r.i }); return Object.entries(o) };
+  const totV = R.reduce((s, r) => s + r.v, 0), totI = R.reduce((s, r) => s + r.i, 0), totAll = ALL.reduce((s, r) => s + r.i, 0);
+  const bf = grp(R, "f").map(([k, x]) => [k, x.i]).sort((a, b) => b[1] - a[1]);
+  const bu = grp(ALL, "u").map(([k, x]) => [k, x.i]).sort((a, b) => b[1] - a[1]);
+  const bp = grp(R, "p").map(([k, x]) => [k, x.v / x.n]).sort((a, b) => b[1] - a[1]);
+  const top2 = bf.slice(0, 2), top2s = top2.reduce((s, x) => s + x[1], 0) / (totI || 1) * 100, mx = a => Math.max(1, ...a.map(x => x[1]));
+  const barS = a => a.map(([n, v]) => `<div class="bar static"><span>${esc(n)}</span><span class="tr"><span class="f" style="width:${v / mx(a) * 100}%"></span></span><em>${brl(v)}</em></div>`).join("");
+  const barU = a => a.map(([n, v]) => `<button class="bar ${F.cuf === n ? "on" : ""} ${F.cuf && F.cuf !== n ? "dim" : ""}" data-k="cuf" data-v="${esc(n)}"><span>${esc(n)}</span><span class="tr"><span class="f" style="width:${v / mx(a) * 100}%"></span></span><em>${(v / totAll * 100).toFixed(1)}%</em></button>`).join("");
+  const scope = F.cuf ? `na UF <b>${esc(F.cuf)}</b>` : "em todas as UFs";
+  $("#caseB").innerHTML = `
+    <div class="card kpi spot c-t"><b>${R.length}</b><span>notas de entrada ${F.cuf ? "(" + esc(F.cuf) + ")" : "analisadas"}</span></div>
+    <div class="card kpi spot c-y"><b>${brlc(totV)}</b><span>valor total das notas</span></div>
+    <div class="card kpi spot c-r"><b>${brlc(totI)}</b><span>ICMS destacado (18%)</span></div>
+    <div class="card kpi spot c-v"><b>${top2s.toFixed(0)}%</b><span>do ICMS nos 2 maiores fornecedores</span></div>
+    <div class="card spot wide"><h3>ICMS por fornecedor ${F.cuf ? "· " + esc(F.cuf) : ""}</h3>${barS(bf)}</div>
+    <div class="card spot wide"><h3>Participação do ICMS por UF</h3>${barU(bu)}</div>
+    <div class="card spot full concl"><h3>Conclusão e recomendação</h3><ul class="ins">
+      <li><b>${esc(top2[0][0])}</b> e <b>${esc((top2[1] || top2[0])[0])}</b> concentram ${top2s.toFixed(1)}% do ICMS ${scope}. A conferência por amostragem deve começar por eles.</li>
+      <li>${F.cuf ? `A UF <b>${esc(F.cuf)}</b> representa ${(totI / totAll * 100).toFixed(1)}% do ICMS total.` : `A UF <b>${esc(bu[0][0])}</b> responde por ${(bu[0][1] / totAll * 100).toFixed(1)}% do ICMS: vale validar alíquotas e DIFAL nesse estado primeiro.`}</li>
+      <li>O maior ticket médio ${scope} é de <b>${esc(bp[0][0])}</b> (${brl(bp[0][1])} por nota), onde um erro unitário pesa mais.</li></ul></div>`;
+  $$("#caseB .card").forEach(x => x.classList.add("in"));
+}
+
+/* ---------- SQL ---------- */
+const SQLQ = [
+  { n: "Top fornecedores", sql: "SELECT fornecedor,\n       COUNT(*)  AS notas,\n       SUM(icms) AS icms_total\nFROM notas\nGROUP BY fornecedor\nORDER BY icms_total DESC;",
+    run: R => { const o = {}; R.forEach(r => { const x = o[r.f] = o[r.f] || [r.f, 0, 0]; x[1]++; x[2] += r.i }); return { cols: ["fornecedor", "notas", "icms_total"], rows: Object.values(o).sort((a, b) => b[2] - a[2]) } } },
+  { n: "Ticket médio por produto", sql: "SELECT produto,\n       ROUND(AVG(valor_nf), 2) AS ticket_medio\nFROM notas\nGROUP BY produto\nORDER BY ticket_medio DESC;",
+    run: R => { const o = {}; R.forEach(r => { const x = o[r.p] = o[r.p] || [r.p, 0, 0]; x[1] += r.v; x[2]++ }); return { cols: ["produto", "ticket_medio"], rows: Object.values(o).map(x => [x[0], Math.round(x[1] / x[2] * 100) / 100]).sort((a, b) => b[1] - a[1]) } } },
+  { n: "Participação por UF", sql: "SELECT uf,\n       SUM(icms) AS icms,\n       ROUND(100.0 * SUM(icms)\n             / SUM(SUM(icms)) OVER (), 1) AS pct\nFROM notas\nGROUP BY uf\nORDER BY pct DESC;",
+    run: R => { const o = {}, t = R.reduce((s, r) => s + r.i, 0); R.forEach(r => o[r.u] = (o[r.u] || 0) + r.i); return { cols: ["uf", "icms", "pct"], rows: Object.entries(o).map(([k, v]) => [k, Math.round(v * 100) / 100, Math.round(v / t * 1000) / 10]).sort((a, b) => b[2] - a[2]) } } },
+  { n: "Notas acima do P90", sql: "SELECT fornecedor, uf, produto, valor_nf\nFROM notas\nWHERE valor_nf > (\n  SELECT PERCENTILE_CONT(0.9)\n         WITHIN GROUP (ORDER BY valor_nf)\n  FROM notas)\nORDER BY valor_nf DESC\nLIMIT 8;",
+    run: R => { const v = R.map(r => r.v).sort((a, b) => a - b), pos = .9 * (v.length - 1), lo = Math.floor(pos), p90 = v[lo] + (v[Math.min(lo + 1, v.length - 1)] - v[lo]) * (pos - lo); return { cols: ["fornecedor", "uf", "produto", "valor_nf"], rows: R.filter(r => r.v > p90).sort((a, b) => b.v - a.v).slice(0, 8).map(r => [r.f, r.u, r.p, r.v]) } } },
+  { n: "Maior nota por UF", sql: "WITH ranking AS (\n  SELECT *,\n         ROW_NUMBER() OVER (\n           PARTITION BY uf\n           ORDER BY valor_nf DESC) AS pos\n  FROM notas)\nSELECT uf, fornecedor, produto, valor_nf\nFROM ranking\nWHERE pos = 1\nORDER BY uf;",
+    run: R => { const o = {}; R.forEach(r => { if (!o[r.u] || r.v > o[r.u].v) o[r.u] = r }); return { cols: ["uf", "fornecedor", "produto", "valor_nf"], rows: Object.values(o).sort((a, b) => a.u.localeCompare(b.u)).map(r => [r.u, r.f, r.p, r.v]) } } }
+];
+let SQI = 0, sqT;
+const sqlHi = t => esc(t).replace(/\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|DESC|ASC|AS|LIMIT|OVER|PARTITION BY|WITH|WITHIN GROUP)\b/g, '<span class="k">$1</span>').replace(/\b(COUNT|SUM|AVG|ROUND|ROW_NUMBER|PERCENTILE_CONT)\b/g, '<span class="f">$1</span>').replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="n">$1</span>');
+function sqlRun(i) {
+  SQI = i; const q = SQLQ[i], R = demoRows();
+  $$("#sqlTabs .chip").forEach((b, j) => b.classList.toggle("on", j === i));
+  $("#sqlCode").innerHTML = sqlHi(q.sql);
+  $("#sqlMeta").innerHTML = '<span class="spin"></span> executando…'; $("#sqlOut").innerHTML = "";
+  const t0 = performance.now(), out = q.run(R), ms = performance.now() - t0;
+  const fmt = v => typeof v === "number" ? v.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) : esc(v);
+  clearTimeout(sqT); sqT = setTimeout(() => {
+    $("#sqlMeta").innerHTML = `<b>${out.rows.length}</b> linha(s) · ${ms.toFixed(2)} ms · tabela <code>notas</code> (${R.length} linhas)`;
+    $("#sqlOut").innerHTML = `<table><tr>${out.cols.map((c, j) => `<th class="${typeof out.rows[0][j] === "number" ? "r" : ""}">${c}</th>`).join("")}</tr>${out.rows.map(r => `<tr>${r.map(v => `<td class="${typeof v === "number" ? "r" : ""}">${fmt(v)}</td>`).join("")}</tr>`).join("")}</table>`;
+  }, reduce ? 0 : 420);
+}
+function initSql() {
+  $("#sqlTabs").innerHTML = SQLQ.map((q, i) => `<button class="chip" data-q="${i}">${q.n}</button>`).join("");
+  $("#sqlTabs").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) sqlRun(+b.dataset.q) });
+  $("#sqlRun").onclick = () => sqlRun(SQI); sqlRun(0);
 }
 
 function radar(rows) {
@@ -147,6 +229,7 @@ function bars(el, rows, key) {
   el.innerHTML = rows.map(([k, v]) => `<button class="bar ${F[key] === k ? "on" : ""} ${F[key] && F[key] !== k ? "dim" : ""}" data-k="${key}" data-v="${esc(k)}"><span>${esc(k)}</span><span class="tr"><span class="f" style="width:${v / m * 100}%"></span></span><em>${v}</em></button>`).join("") || '<div class="empty">Nenhum dado neste filtro.</div>';
 }
 function render() {
+  renderCase();
   const L = filtered();
   chips($("#sArea"), areas(), "area", "Área");
   chips($("#sTool"), allTools(), "tool", "Tecnologia");
@@ -166,7 +249,7 @@ document.addEventListener("click", e => {
   const s = e.target.closest("[data-sk]"); if (s) { const n = s.dataset.sk; F.tool = allTools().includes(n) ? n : null; F.area = null; render(); if (!F.tool) toast(`Ainda não há projeto público com ${n}.`); scrollToId("projetos"); return }
   const p = e.target.closest("[data-p]"); if (p) openProject(+p.dataset.p);
 });
-$("#clr").onclick = () => { F.area = F.tool = null; render() };
+$("#clr").onclick = () => { F.area = F.tool = F.cuf = null; render() };
 function openProject(id) {
   const p = D.projects.find(x => x.id === id); if (!p) return;
   const links = [p.demo && ["Ver no ar", p.demo], p.link && ["Código", p.link]].filter(Boolean);
@@ -181,7 +264,7 @@ $("#dClose").onclick = () => $("#dlg").close();
 
 /* tema */
 const setTheme = t => { document.documentElement.dataset.theme = t; store.set("pf:theme", t) };
-setTheme(store.get("pf:theme") || "dark");
+setTheme(store.get("pf:theme") || (matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark"));
 const toggleTheme = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 $("#thm").onclick = toggleTheme;
 
@@ -305,13 +388,7 @@ dz.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault
 ["dragover", "dragenter"].forEach(v => dz.addEventListener(v, e => { e.preventDefault(); dz.classList.add("ov") }));
 ["dragleave", "drop"].forEach(v => dz.addEventListener(v, e => { e.preventDefault(); dz.classList.remove("ov") }));
 dz.addEventListener("drop", e => readFile(e.dataTransfer.files[0]));
-$("#demo").onclick = () => {
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const f = ["Petrobras", "Shell", "Ipiranga", "Raízen", "Vibra"], u = ["BA", "SE", "PE", "AL"], p = ["Diesel S10", "Gasolina", "Lubrificante", "Aditivo"];
-  let s = "fornecedor;uf;produto;valor_nf;icms\n";
-  for (let i = 0; i < 120; i++) { const v = +(rnd() * 9000 + 500).toFixed(2); s += `${f[i * 7 % 5]};${u[i * 3 % 4]};${p[i * 5 % 4]};${String(v).replace(".", ",")};${(v * .18).toFixed(2).replace(".", ",")}\n` }
-  labLoad(s);
-};
+$("#demo").onclick = () => { labLoad("fornecedor;uf;produto;valor_nf;icms\n" + demoRows().map(r => `${r.f};${r.u};${r.p};${String(r.v).replace(".", ",")};${r.i.toFixed(2).replace(".", ",")}`).join("\n")) };
 
 /* ---------- contato ---------- */
 $("#frm").onsubmit = e => {
@@ -378,12 +455,14 @@ const TAB = {
   projetos: () => D.projects.map((p, i) => `<details class="it-ed"><summary>${esc(p.title || "Sem título")}</summary>${fld(`projects.${i}.title`, "Título")}${fld(`projects.${i}.area`, "Área")}${fld(`projects.${i}.tools`, "Tecnologias (separe por vírgula)", { k: "list" })}${fld(`projects.${i}.problem`, "Problema", { ta: 1 })}${fld(`projects.${i}.method`, "Método", { ta: 1 })}${fld(`projects.${i}.result`, "Resultado", { ta: 1 })}<div class="two">${fld(`projects.${i}.metric.v`, "Número de destaque", { ph: "−12 h" })}${fld(`projects.${i}.metric.l`, "Legenda", { ph: "por mês" })}</div>${fld(`projects.${i}.link`, "Link do código")}${fld(`projects.${i}.demo`, "Link do projeto no ar")}${fld(`projects.${i}.featured`, "Marcar como destaque", { k: "bool" })}<button class="btn ghost sm" data-act="del-project" data-i="${i}">Remover projeto</button></details>`).join("") + `<button class="btn sm" data-act="add-project">+ Novo projeto</button>`,
   skills: () => `<h4>Ferramentas</h4>${skillRows("tools")}<h4>Domínio fiscal</h4>${skillRows("fiscal")}<h4>Radar</h4>${skillRows("radar")}`,
   diario: () => `<div class="addbox"><b>Novo registro</b><div class="two"><label class="fl"><span>Data</span><input type="date" id="dDate" value="${dkey(new Date())}"></label><label class="fl"><span>Tags</span><input id="dTags" placeholder="SQL, Python"></label></div><textarea id="dText" rows="2" placeholder="O que você estudou ou entregou hoje?"></textarea><button class="btn sm" data-act="add-diary">Adicionar ao diário</button></div>` + D.diary.map((e, i) => `<details class="it-ed"><summary>${esc(e.date)} · ${esc((e.text || "").slice(0, 40))}</summary>${fld(`diary.${i}.date`, "Data", { type: "date" })}${fld(`diary.${i}.text`, "Texto", { ta: 1 })}${fld(`diary.${i}.tags`, "Tags", { k: "list" })}${fld(`diary.${i}.exemplo`, "É um exemplo (mostra selo 'exemplo')", { k: "bool" })}<button class="btn ghost sm" data-act="del-diary" data-i="${i}">Remover</button></details>`).join(""),
+  dif: () => `<h4>Vaga que você busca</h4>${fld("me.target.role", "Cargo")}${fld("me.target.stack", "Stack principal (vírgula)", { k: "list" })}${fld("me.target.where", "Local e modelo")}${fld("me.cv", "Arquivo/URL do currículo PDF", { ph: "curriculo.pdf" })}<h4>Por que contratar</h4>${D.value.map((v, i) => `<details class="it-ed"><summary>${esc(v.t)}</summary>${fld(`value.${i}.t`, "Título")}${fld(`value.${i}.x`, "Texto", { ta: 1 })}<button class="btn ghost sm" data-act="del-val" data-i="${i}">Remover</button></details>`).join("")}<button class="btn sm" data-act="add-val">+ Novo cartão</button>${fld("process", "Etapas do seu método (uma por linha)", { k: "lines", rows: 5 })}<h4>Case de análise</h4>${fld("case.title", "Título")}${fld("case.question", "Pergunta de negócio", { ta: 1 })}${fld("case.note", "Observação", { ta: 1 })}`,
   trilha: () => D.timeline.map((t, i) => `<details class="it-ed"><summary>${esc(t.when)} · ${esc(t.title)}</summary>${fld(`timeline.${i}.when`, "Quando")}${fld(`timeline.${i}.title`, "Título")}${fld(`timeline.${i}.text`, "Texto", { ta: 1 })}<button class="btn ghost sm" data-act="del-tl" data-i="${i}">Remover</button></details>`).join("") + `<button class="btn sm" data-act="add-tl">+ Nova etapa</button>`,
   json: () => `<p class="mut sm">Edição avançada de tudo (inclui o tour). Cuidado com a sintaxe.</p><textarea id="jsonBox" spellcheck="false">${esc(JSON.stringify(D, null, 2))}</textarea><button class="btn sm" data-act="apply-json">Aplicar JSON</button>`
 };
 function edRender() {
+  D.me.target = D.me.target || { stack: [] }; D.case = D.case || {}; D.value = D.value || []; D.process = D.process || [];
   D.projects.forEach(p => { p.metric = p.metric || { v: "", l: "" }; p.tools = p.tools || [] });
-  const tabs = [["perfil", "Perfil"], ["projetos", "Projetos"], ["skills", "Habilidades"], ["diario", "Diário"], ["trilha", "Trajetória"], ["json", "Avançado"]];
+  const tabs = [["perfil", "Perfil"], ["projetos", "Projetos"], ["skills", "Habilidades"], ["diario", "Diário"], ["dif", "Diferenciais"], ["trilha", "Trajetória"], ["json", "Avançado"]];
   $("#edTabs").innerHTML = tabs.map(([i, n]) => `<button class="chip ${i === EDTAB ? "on" : ""}" data-tab="${i}">${n}</button>`).join("");
   $("#edBody").innerHTML = TAB[EDTAB]();
 }
@@ -409,6 +488,8 @@ ed.addEventListener("click", e => {
   else if (a === "del-skill") D.skills[g].splice(i, 1);
   else if (a === "add-diary") { const text = $("#dText").value.trim(); if (!text) { $("#edErr").textContent = "Escreva o texto do registro."; return } D.diary.unshift({ date: $("#dDate").value || dkey(new Date()), text, tags: $("#dTags").value.split(",").map(x => x.trim()).filter(Boolean) }); toast("Registro adicionado.") }
   else if (a === "del-diary") D.diary.splice(i, 1);
+  else if (a === "add-val") D.value.push({ t: "Novo diferencial", x: "" });
+  else if (a === "del-val") D.value.splice(i, 1);
   else if (a === "add-tl") D.timeline.push({ when: "Ano", title: "Nova etapa", text: "" });
   else if (a === "del-tl") D.timeline.splice(i, 1);
   else if (a === "apply-json") {
@@ -455,8 +536,12 @@ let fc = 0, fT; $("#fYear").addEventListener("click", () => { fc++; clearTimeout
 if (authed()) $("#edBtn").hidden = false;
 if (location.hash === "#edit") history.replaceState(null, "", location.pathname + location.search);
 
+/* barra de progresso de leitura */
+const prog = $("#prog");
+addEventListener("scroll", () => { const h = document.documentElement; prog.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%" }, { passive: true });
+
 /* ---------- inicialização ---------- */
 function renderAll() { renderStatic(); render() }
-renderAll();
+renderAll(); initSql();
 const hh = location.hash.slice(1); if (NAV.some(n => n[0] === hh)) setTimeout(() => scrollToId(hh), 100);
 })();
