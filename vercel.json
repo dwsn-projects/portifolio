@@ -4,7 +4,8 @@
     { "source": "/projetos/:slug", "destination": "/projeto.html" }
   ],
   "redirects": [
-    { "source": "/projetos", "destination": "/#projetos", "permanent": false }
+    { "source": "/projetos", "destination": "/#projetos", "permanent": false },
+    { "source": "/sobre", "destination": "/", "permanent": false }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [

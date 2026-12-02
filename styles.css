@@ -70,8 +70,10 @@ section{scroll-margin-top:60px}
 
 /* página sobre */
 .about{display:flex;gap:32px;align-items:flex-start;padding-top:44px}
+.about .role{font-size:19px;color:var(--ink);font-weight:500;margin:0 0 16px}
+.about .facts{margin:0 0 4px}
+.prose p{font-size:17.5px;max-width:68ch}
 .about .photo{width:164px;height:164px;font-size:52px}
-.about .txt p{font-size:17.5px}
 .facts{margin:0;display:grid;grid-template-columns:150px 1fr;gap:8px 16px;font-size:16px}
 .facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:500}
 .cta{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:22px 24px}

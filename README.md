@@ -20,8 +20,7 @@ Depois faça **Redeploy**. Sem `GITHUB_TOKEN`/`GITHUB_REPO` o editor funciona, m
 Altere `data.js` e faça deploy. Preencha `metric`, `link` e `demo` dos projetos e troque os registros `exemplo: true` do diário.
 
 ## Páginas
-- `/` início: quem sou, projetos, habilidades, cursos, contato
-- `/sobre` página dedicada, com experiência em linha do tempo e currículo
-- `/projetos/nome-do-projeto` uma página por projeto (o endereço vem do título)
+- `/` página principal, rolando: quem sou (foto, o que busco, onde atuo, disponibilidade, contato), sobre mim, experiência em linha do tempo, projetos, habilidades, cursos e contato
+- `/projetos/nome-do-projeto` uma página para cada projeto (o endereço vem do título)
 
-**Currículo:** coloque `curriculo.pdf` na raiz do repositório e preencha "Currículo" na aba *Vaga e currículo*. Sem arquivo, a página Sobre mostra o botão "Salvar currículo em PDF".
+**Currículo:** coloque `curriculo.pdf` na raiz do repositório e preencha "Currículo" na aba *Vaga e currículo*. Sem arquivo, aparece o botão "Salvar currículo em PDF".

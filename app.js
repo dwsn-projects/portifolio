@@ -30,28 +30,34 @@ const photoEl = cls => D.me.photo ? `<img class="photo ${cls || ""}" src="${esc(
 /* ---------- cabeçalho e rodapé (todas as páginas) ---------- */
 function shell() {
   const me = D.me, hasC = contacts().length > 0;
-  const nav = [["Sobre", "/sobre", PAGE === "sobre"], ["Projetos", "/#projetos"], ["Habilidades", "/#habilidades"], hasC && ["Contato", "/#contato"]].filter(Boolean);
+  const nav = [["Sobre", "/#sobre"], ["Projetos", "/#projetos"], ["Habilidades", "/#habilidades"], hasC && ["Contato", "/#contato"]].filter(Boolean);
   $("#top").innerHTML = `<a class="name" href="${U("/")}">${esc(me.name)}</a><nav aria-label="Principal">${nav.map(([n, h, cur]) => `<a href="${U(h)}"${cur ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`;
   $("#foot").textContent = `© ${new Date().getFullYear()} ${me.name} · ${me.city}`;
 }
 
-/* ---------- início ---------- */
+/* ---------- página principal (tudo em uma tela rolável) ---------- */
 function home() {
   const me = D.me, tg = me.target || {};
   document.title = `${me.name} · ${(tg.role || "Analista de Dados").trim()}`;
-  const quick = [...(tg.stack || []), me.city, me.status].filter(Boolean);
-  const cv = (me.cv ? btn("Currículo", me.cv, "") : "") + btn("Sobre mim", U("/sobre"), me.cv ? "alt" : "");
+  const facts = [["Atuação", me.role], ["Busco", tg.role], ["Ferramentas", (tg.stack || []).join(", ")], ["Local", tg.where || me.city], ["Disponibilidade", me.status]].filter(f => f[1]);
+  const b = (me.cv ? btn("Baixar currículo", me.cv, "") : `<button class="btn" id="prt" type="button">Salvar currículo em PDF</button>`) + contacts().map(([n, u]) => btn(n, u)).join("");
 
-  /* 1. quem sou eu */
-  let h = `<section class="intro">${photoEl()}<div><h1>${esc(me.name)}</h1><p class="role">${esc(me.role)}</p><p class="lead">${esc(me.tagline)}</p>
-    ${quick.length ? `<div class="chips quick">${quick.map(t => `<i>${esc(t)}</i>`).join("")}</div>` : ""}<div class="btns">${cv}</div></div></section>`;
+  /* 1. quem sou eu: foto, o que busco, onde atuo, disponibilidade, contato */
+  let h = `<section id="sobre" class="about">${photoEl()}<div class="txt"><h1>${esc(me.name)}</h1><p class="role">${esc(me.tagline)}</p>
+    <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="btns">${b}</div></div></section>`;
+  h += `<p class="printonly">${esc(contacts().map(([n, u]) => u.replace(/^mailto:/, "").replace(/^https?:\/\/(www\.)?/, "")).join("  ·  "))}</p>`;
 
-  /* 2. projetos */
-  h += `<section id="projetos"><h2>Projetos</h2><div class="pgrid">` + D.projects.map(p => `<a class="pc2" href="${U(projUrl(p))}">
+  /* 2. sobre mim + experiência */
+  const ab = paras(me.about || me.bio), tl = D.timeline || [];
+  if (ab) h += `<section id="resumo"><h2>Sobre mim</h2><div class="prose">${ab}</div></section>`;
+  if (tl.length) h += `<section id="experiencia"><h2>Experiência e formação</h2><ol class="vt">${tl.map(t => `<li><time>${esc(t.when)}</time><b>${esc(t.title)}</b>${t.text ? `<p>${esc(t.text)}</p>` : ""}</li>`).join("")}</ol></section>`;
+
+  /* 3. projetos: cada cartão abre uma página própria */
+  h += `<section id="projetos" class="noprint"><h2>Projetos</h2><div class="pgrid">` + D.projects.map(p => `<a class="pc2" href="${U(projUrl(p))}">
       ${p.image ? `<img src="${esc(p.image)}" alt="Tela do projeto ${esc(p.title)}" loading="lazy">` : `<div class="ph" aria-hidden="true">${esc(initials(p.title))}</div>`}
       <span class="pb"><b>${esc(p.title)}</b><span class="mut">${esc(p.result)}</span><span class="chips">${(p.tools || []).slice(0, 4).map(t => `<i>${esc(t)}</i>`).join("")}</span><span class="go">Ver projeto →</span></span></a>`).join("") + `</div></section>`;
 
-  /* 3. o resto: habilidades, cursos, contato */
+  /* 4. o resto: habilidades, cursos, estudos, contato */
   const all = [...(D.skills.tools || []), ...(D.skills.fiscal || [])], seen = new Set(), g = { "Avançado": [], "Intermediário": [], "Básico": [] };
   all.forEach(([n, v]) => { if (seen.has(n)) return; seen.add(n); (v >= 85 ? g["Avançado"] : v >= 70 ? g["Intermediário"] : g["Básico"]).push(n) });
   h += `<section id="habilidades"><h2>Habilidades</h2><dl class="skl">${Object.entries(g).filter(([, l]) => l.length).map(([k, l]) => `<div><dt>${k}</dt><dd class="chips">${l.map(n => `<i>${esc(n)}</i>`).join("")}</dd></div>`).join("")}</dl></section>`;
@@ -60,26 +66,12 @@ function home() {
   if (cs.length) h += `<section id="cursos"><h2>Cursos</h2><ul class="rows">${cs.map(c => `<li><time>${esc(c.year)}</time><div><b>${esc(c.name)}</b>${c.org ? ` <span class="mut">· ${esc(c.org)}</span>` : ""}</div></li>`).join("")}</ul></section>`;
   else if (PREVIEW) h += `<section id="cursos"><h2>Cursos</h2><p class="hero empty">Só aparece no site quando você adicionar cursos no editor (aba Cursos).</p></section>`;
 
-  const cb = contactBtns();
-  if (cb) h += `<section id="contato"><h2>Contato</h2><div class="btns" style="margin-top:0">${cb}</div></section>`;
-  else if (PREVIEW) h += `<section id="contato"><h2>Contato</h2><p class="hero empty">Adicione e-mail, LinkedIn, GitHub ou WhatsApp na aba Perfil para os recrutadores falarem com você.</p></section>`;
-  $("#main").innerHTML = h;
-}
-
-/* ---------- sobre ---------- */
-function about() {
-  const me = D.me, tg = me.target || {};
-  document.title = `Sobre · ${me.name}`;
-  const facts = [["Atuação", me.role], ["Busco", tg.role], ["Ferramentas", (tg.stack || []).join(", ")], ["Local", tg.where || me.city], ["Disponibilidade", me.status]].filter(f => f[1]);
-  const b = (me.cv ? btn("Baixar currículo", me.cv, "") : `<button class="btn" id="prt" type="button">Salvar currículo em PDF</button>`) + contacts().map(([n, u]) => btn(n, u)).join("");
-  let h = `<section class="about">${photoEl()}<div class="txt"><h1>${esc(me.name)}</h1><p class="role">${esc(me.role)} · ${esc(me.city)}</p>${paras(me.about || me.bio)}<div class="btns">${b}</div></div></section>`;
-  h += `<p class="printonly">${esc(contacts().map(([n, u]) => u.replace(/^mailto:/, "").replace(/^https?:\/\/(www\.)?/, "")).join("  ·  "))}</p>`;
-  if (facts.length) h += `<section><h2>Em resumo</h2><dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>`;
-  const tl = D.timeline || [];
-  if (tl.length) h += `<section><h2>Experiência e formação</h2><ol class="vt">${tl.map(t => `<li><time>${esc(t.when)}</time><b>${esc(t.title)}</b>${t.text ? `<p>${esc(t.text)}</p>` : ""}</li>`).join("")}</ol></section>`;
   const real = [...(D.diary || [])].filter(e => !e.exemplo).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
   if (real.length) h += `<section class="noprint"><h2>Estudando agora</h2><ul class="rows">${real.map(e => `<li><time>${fmtDate(e.date)}</time><div>${esc(e.text)}</div></li>`).join("")}</ul></section>`;
-  h += `<section class="noprint"><div class="btns" style="margin-top:0"><a class="btn" href="${U("/#projetos")}">Ver meus projetos →</a></div></section>`;
+
+  const cb = contactBtns();
+  if (cb) h += `<section id="contato" class="noprint"><h2>Contato</h2><div class="btns" style="margin-top:0">${cb}</div></section>`;
+  else if (PREVIEW) h += `<section id="contato"><h2>Contato</h2><p class="hero empty">Adicione e-mail, LinkedIn, GitHub ou WhatsApp na aba Perfil para os recrutadores falarem com você.</p></section>`;
   $("#main").innerHTML = h;
 }
 
@@ -114,7 +106,7 @@ function project() {
   $("#main").innerHTML = h;
 }
 
-function render() { shell(); ({ home, sobre: about, projeto: project })[PAGE](); }
+function render() { shell(); ({ home, projeto: project })[PAGE](); }
 
 document.addEventListener("click", e => { if (e.target.id === "prt") window.print() });
 
