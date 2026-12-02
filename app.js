@@ -15,12 +15,9 @@ const store = {
   del(k) { try { localStorage.removeItem(k) } catch {} }
 };
 
-/* ---------- dados (data.js + rascunho do editor) ---------- */
+/* ---------- dados (data.js) ---------- */
 const ORIGINAL = clone(window.PORTFOLIO);
-const SIG = (() => { const s = JSON.stringify(ORIGINAL); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h) })();
 let D = clone(ORIGINAL);
-try { const s = JSON.parse(store.get("pf:data") || "null"); if (s && s.sig === SIG && s.data && Array.isArray(s.data.projects)) D = s.data } catch {}
-const persist = () => store.set("pf:data", JSON.stringify({ sig: SIG, data: D }));
 
 const F = { area: null };
 const NAV = [["sobre", "Sobre"], ["projetos", "Projetos"], ["habilidades", "Habilidades"], ["analise", "Análise"], ["evolucao", "Evolução"], ["contato", "Contato"]];
@@ -192,130 +189,13 @@ $("#frm").onsubmit = e => {
 };
 $("#pdf").onclick = () => print();
 
-/* ---------- editor protegido por senha ---------- */
-const ed = $("#ed"), ses = { get(k) { try { return sessionStorage.getItem(k) } catch { return null } }, set(k, v) { try { sessionStorage.setItem(k, v) } catch {} }, del(k) { try { sessionStorage.removeItem(k) } catch {} } };
-const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
-const tok = () => ses.get("pf:tok");
-function authed() { return !!tok() || ses.get("pf:loc") === "1" }
-let EDTAB = "perfil";
-const getP = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o);
-const setP = (o, p, v) => { const ks = p.split("."), l = ks.pop(); ks.reduce((a, k) => a[k], o)[l] = v };
-const stat = m => $("#edStat").textContent = m;
-
-function fld(p, l, o = {}) {
-  const v = getP(D, p), k = o.k || "text";
-  const val = k === "list" ? (v || []).join(", ") : k === "lines" ? (v || []).join("\n") : (v ?? "");
-  const a = `data-p="${p}" data-k="${k}"`;
-  if (k === "bool") return `<label class="ck"><input type="checkbox" ${a} ${v ? "checked" : ""}> ${l}</label>`;
-  const ctl = (o.ta || k === "lines") ? `<textarea ${a} rows="${o.rows || 3}">${esc(val)}</textarea>` : `<input ${a} type="${o.type || "text"}" value="${esc(val)}" ${o.ph ? `placeholder="${esc(o.ph)}"` : ""}>`;
-  return `<label class="fl"><span>${l}</span>${ctl}</label>`;
-}
-const skillRows = g => `<div class="grp">${(D.skills[g] || []).map((r, i) => `<div class="pair"><input data-p="skills.${g}.${i}.0" data-k="text" value="${esc(r[0])}" aria-label="Nome"><input data-p="skills.${g}.${i}.1" data-k="num" type="number" min="0" max="100" value="${+r[1] || 0}" aria-label="Nível"><button class="pill sq" data-act="del-skill" data-g="${g}" data-i="${i}" aria-label="Remover">✕</button></div>`).join("")}<button class="btn ghost sm" data-act="add-skill" data-g="${g}">+ Adicionar</button></div>`;
-const TAB = {
-  perfil: () => fld("me.name", "Nome") + fld("me.role", "Cargo / subtítulo") + fld("me.city", "Cidade") + fld("me.since", "Ano de início na área", { type: "number" }) + fld("me.status", "Status (aparece no topo)") + fld("me.tagline", "Frase principal (use *asteriscos* para destacar)") + fld("me.bio", "Sobre você", { ta: 1, rows: 4 }) + `<div class="photo-ed"><div class="ph-prev">${D.me.photo ? `<img src="${esc(D.me.photo)}" alt="Foto atual">` : "Sem foto"}</div><div><input type="file" id="phFile" accept="image/*" hidden><button class="btn sm" data-act="pick-photo">Escolher foto</button> <button class="btn ghost sm" data-act="del-photo">Remover</button><p class="mut sm" style="margin:8px 0 0">Use uma foto de rosto. Ela é recortada em quadrado e reduzida automaticamente.</p></div></div>` + fld("me.email", "E-mail") + fld("me.github", "GitHub (URL)") + fld("me.linkedin", "LinkedIn (URL)") + fld("me.whatsapp", "WhatsApp (só números, com 55)"),
-  projetos: () => D.projects.map((p, i) => `<details class="it-ed"><summary>${esc(p.title || "Sem título")}</summary>${fld(`projects.${i}.title`, "Título")}${fld(`projects.${i}.area`, "Área")}${fld(`projects.${i}.tools`, "Tecnologias (separe por vírgula)", { k: "list" })}${fld(`projects.${i}.problem`, "Problema", { ta: 1 })}${fld(`projects.${i}.method`, "Método", { ta: 1 })}${fld(`projects.${i}.result`, "Resultado", { ta: 1 })}<div class="two">${fld(`projects.${i}.metric.v`, "Número de destaque", { ph: "−12 h" })}${fld(`projects.${i}.metric.l`, "Legenda", { ph: "por mês" })}</div>${fld(`projects.${i}.link`, "Link do código")}${fld(`projects.${i}.demo`, "Link do projeto no ar")}${fld(`projects.${i}.featured`, "Marcar como destaque", { k: "bool" })}<button class="btn ghost sm" data-act="del-project" data-i="${i}">Remover projeto</button></details>`).join("") + `<button class="btn sm" data-act="add-project">+ Novo projeto</button>`,
-  skills: () => `<h4>Ferramentas</h4>${skillRows("tools")}<h4>Domínio fiscal</h4>${skillRows("fiscal")}`,
-  diario: () => `<div class="addbox"><b>Novo registro</b><div class="two"><label class="fl"><span>Data</span><input type="date" id="dDate" value="${dkey(new Date())}"></label><label class="fl"><span>Tags</span><input id="dTags" placeholder="SQL, Python"></label></div><textarea id="dText" rows="2" placeholder="O que você estudou ou entregou hoje?"></textarea><button class="btn sm" data-act="add-diary">Adicionar ao diário</button></div>` + D.diary.map((e, i) => `<details class="it-ed"><summary>${esc(e.date)} · ${esc((e.text || "").slice(0, 40))}</summary>${fld(`diary.${i}.date`, "Data", { type: "date" })}${fld(`diary.${i}.text`, "Texto", { ta: 1 })}${fld(`diary.${i}.tags`, "Tags", { k: "list" })}${fld(`diary.${i}.exemplo`, "É um exemplo (mostra selo 'exemplo')", { k: "bool" })}<button class="btn ghost sm" data-act="del-diary" data-i="${i}">Remover</button></details>`).join(""),
-  dif: () => `<h4>Vaga que você busca</h4>${fld("me.target.role", "Cargo")}${fld("me.target.stack", "Stack principal (vírgula)", { k: "list" })}${fld("me.target.where", "Local e modelo")}${fld("me.cv", "Arquivo/URL do currículo PDF", { ph: "curriculo.pdf" })}<h4>Por que contratar</h4>${D.value.map((v, i) => `<details class="it-ed"><summary>${esc(v.t)}</summary>${fld(`value.${i}.t`, "Título")}${fld(`value.${i}.x`, "Texto", { ta: 1 })}<button class="btn ghost sm" data-act="del-val" data-i="${i}">Remover</button></details>`).join("")}<button class="btn sm" data-act="add-val">+ Novo cartão</button><h4>Case de análise</h4>${fld("case.title", "Título")}${fld("case.question", "Pergunta de negócio", { ta: 1 })}${fld("case.note", "Observação", { ta: 1 })}`,
-  trilha: () => D.timeline.map((t, i) => `<details class="it-ed"><summary>${esc(t.when)} · ${esc(t.title)}</summary>${fld(`timeline.${i}.when`, "Quando")}${fld(`timeline.${i}.title`, "Título")}${fld(`timeline.${i}.text`, "Texto", { ta: 1 })}<button class="btn ghost sm" data-act="del-tl" data-i="${i}">Remover</button></details>`).join("") + `<button class="btn sm" data-act="add-tl">+ Nova etapa</button>`,
-  json: () => `<p class="mut sm">Edição avançada de tudo (inclui o tour). Cuidado com a sintaxe.</p><textarea id="jsonBox" spellcheck="false">${esc(JSON.stringify(D, null, 2))}</textarea><button class="btn sm" data-act="apply-json">Aplicar JSON</button>`
-};
-function edRender() {
-  D.me.target = D.me.target || { stack: [] }; D.case = D.case || {}; D.value = D.value || []; 
-  D.projects.forEach(p => { p.metric = p.metric || { v: "", l: "" }; p.tools = p.tools || [] });
-  const tabs = [["perfil", "Perfil"], ["projetos", "Projetos"], ["skills", "Habilidades"], ["diario", "Diário"], ["dif", "Diferenciais"], ["trilha", "Trajetória"], ["json", "Avançado"]];
-  $("#edTabs").innerHTML = tabs.map(([i, n]) => `<button class="chip ${i === EDTAB ? "on" : ""}" data-tab="${i}">${n}</button>`).join("");
-  $("#edBody").innerHTML = TAB[EDTAB]();
-}
-function openEditor() { if (!authed()) { openLogin(); return } $("#edBtn").hidden = false; edRender(); stat(tok() ? "" : "modo local (sem publicar)"); ed.hidden = false }
-let dT; const touched = () => { clearTimeout(dT); dT = setTimeout(() => { persist(); renderAll() }, 350) };
-ed.addEventListener("input", e => {
-  const el = e.target.closest("[data-p]"); if (!el) return;
-  const k = el.dataset.k; let v = el.value;
-  if (k === "list") v = v.split(",").map(x => x.trim()).filter(Boolean);
-  else if (k === "lines") v = v.split("\n").map(x => x.trim()).filter(Boolean);
-  else if (k === "num") v = +v || 0;
-  else if (k === "bool") v = el.checked;
-  else if (el.type === "number") v = +v || 0;
-  setP(D, el.dataset.p, v); touched();
-});
-ed.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab]"); if (t) { EDTAB = t.dataset.tab; edRender(); return }
-  const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act, i = +b.dataset.i, g = b.dataset.g;
-  const open = ed.querySelector("details[open]") ? [...ed.querySelectorAll("details")].findIndex(d => d.open) : -1;
-  if (a === "add-project") { D.projects.push({ id: Math.max(0, ...D.projects.map(p => p.id || 0)) + 1, area: "Dados", title: "Novo projeto", tools: [], problem: "", method: "", result: "", metric: { v: "", l: "" }, link: "", demo: "" }) }
-  else if (a === "del-project") { if (!confirm("Remover este projeto?")) return; D.projects.splice(i, 1) }
-  else if (a === "add-skill") D.skills[g].push(["Nova", 50]);
-  else if (a === "del-skill") D.skills[g].splice(i, 1);
-  else if (a === "add-diary") { const text = $("#dText").value.trim(); if (!text) { $("#edErr").textContent = "Escreva o texto do registro."; return } D.diary.unshift({ date: $("#dDate").value || dkey(new Date()), text, tags: $("#dTags").value.split(",").map(x => x.trim()).filter(Boolean) }); toast("Registro adicionado.") }
-  else if (a === "del-diary") D.diary.splice(i, 1);
-  else if (a === "pick-photo") { $("#phFile").click(); return }
-  else if (a === "del-photo") D.me.photo = "";
-  else if (a === "add-val") D.value.push({ t: "Novo diferencial", x: "" });
-  else if (a === "del-val") D.value.splice(i, 1);
-  else if (a === "add-tl") D.timeline.push({ when: "Ano", title: "Nova etapa", text: "" });
-  else if (a === "del-tl") D.timeline.splice(i, 1);
-  else if (a === "apply-json") {
-    try { const o = JSON.parse($("#jsonBox").value); if (!o.me || !Array.isArray(o.projects) || !o.skills || !Array.isArray(o.diary) || !Array.isArray(o.timeline)) throw new Error("Faltam blocos: me, projects, skills, diary, timeline."); if (!Array.isArray(o.tour)) o.tour = ORIGINAL.tour; if (!Array.isArray(o.typed)) o.typed = ORIGINAL.typed; D = o; toast("Aplicado.") } catch (err) { $("#edErr").textContent = "JSON inválido: " + err.message; return }
-  } else return;
-  $("#edErr").textContent = ""; persist(); renderAll(); edRender();
-  if (open >= 0) { const d = ed.querySelectorAll("details")[Math.min(open, ed.querySelectorAll("details").length - 1)]; if (d && a.startsWith("add")) d.open = true }
-});
-function fileToAvatar(file) {
-  return new Promise((ok, no) => {
-    const r = new FileReader();
-    r.onload = () => { const im = new Image(); im.onload = () => { const S = 480, c = document.createElement("canvas"); c.width = c.height = S; const m = Math.min(im.width, im.height); c.getContext("2d").drawImage(im, (im.width - m) / 2, (im.height - m) * .25, m, m, 0, 0, S, S); ok(c.toDataURL("image/jpeg", .86)) }; im.onerror = no; im.src = r.result };
-    r.onerror = no; r.readAsDataURL(file);
+/* pré-visualização: só aceita dados vindos da mesma origem (página /admin) */
+if (window.parent !== window && /[?&]preview=1/.test(location.search)) {
+  addEventListener("message", e => {
+    if (e.origin !== location.origin || !e.data || e.data.type !== "pf:data" || !e.data.data || !Array.isArray(e.data.data.projects)) return;
+    D = e.data.data; renderAll();
   });
 }
-ed.addEventListener("change", async e => {
-  if (e.target.id !== "phFile" || !e.target.files[0]) return;
-  try { D.me.photo = await fileToAvatar(e.target.files[0]); persist(); renderAll(); edRender(); toast("Foto atualizada. Clique em Publicar para colocar no ar.") }
-  catch { $("#edErr").textContent = "Não consegui ler essa imagem. Tente um JPG ou PNG." }
-});
-$("#edBtn").onclick = openEditor;
-$("#edHelp").onclick = () => $("#hp").showModal(); $("#hpX").onclick = () => $("#hp").close(); $("#edX").onclick = () => ed.hidden = true;
-$("#edDown").onclick = () => {
-  const blob = new Blob(["window.PORTFOLIO = " + JSON.stringify(D, null, 2) + ";\n"], { type: "text/javascript" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "data.js"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
-$("#edReset").onclick = () => { if (confirm("Descartar as edições não publicadas?")) { store.del("pf:data"); D = clone(ORIGINAL); renderAll(); edRender(); toast("Restaurado ao que está publicado.") } };
-$("#edOut").onclick = () => { ses.del("pf:tok"); ses.del("pf:loc"); ed.hidden = true; $("#edBtn").hidden = true; toast("Sessão encerrada.") };
-$("#edPub").onclick = async () => {
-  if (!tok()) { $("#edErr").textContent = "Publicar exige entrar com a senha no site publicado. Use 'Baixar data.js' no modo local."; return }
-  const b = $("#edPub"); b.disabled = true; stat("Publicando…"); $("#edErr").textContent = "";
-  try {
-    const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok() }, body: JSON.stringify({ data: D }) });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok) { stat("Publicado! O site atualiza em cerca de 1 minuto."); toast("Publicado com sucesso.") }
-    else if (r.status === 401) { ses.del("pf:tok"); stat(""); $("#edErr").textContent = "Sessão expirou. Entre de novo."; ed.hidden = true; openLogin() }
-    else if (r.status === 501) { stat(""); $("#edErr").textContent = "Falta configurar a publicação automática."; $("#hp").showModal() }
-    else { stat(""); $("#edErr").textContent = j.error || "Não foi possível publicar." }
-  } catch { stat(""); $("#edErr").textContent = "Sem conexão com a API." }
-  b.disabled = false;
-};
-/* login */
-const lg = $("#lg");
-function openLogin() { $("#lgErr").textContent = ""; $("#lgPw").value = ""; if (!lg.open) lg.showModal(); $("#lgPw").focus() }
-$("#lgX").onclick = () => lg.close();
-$("#lgF").addEventListener("submit", async e => {
-  e.preventDefault(); const err = $("#lgErr"); err.textContent = "Verificando…";
-  try {
-    const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#lgPw").value }) });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok && j.token) { ses.set("pf:tok", j.token); lg.close(); openEditor() }
-    else if (r.status === 404 && LOCAL) { ses.set("pf:loc", "1"); lg.close(); openEditor() }
-    else err.textContent = j.error || "Não foi possível entrar.";
-  } catch { if (LOCAL) { ses.set("pf:loc", "1"); lg.close(); openEditor() } else err.textContent = "Sem conexão com a API." }
-});
-/* entradas discretas: Ctrl/Cmd+Shift+E ou 5 cliques no © do rodapé */
-let fc = 0, fT; $("#fYear").addEventListener("click", () => { fc++; clearTimeout(fT); fT = setTimeout(() => fc = 0, 1500); if (fc >= 5) { fc = 0; openEditor() } });
-if (authed()) $("#edBtn").hidden = false;
-if (location.hash === "#edit") history.replaceState(null, "", location.pathname + location.search);
-
-
-
-document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "e") { e.preventDefault(); openEditor() } });
 
 /* ---------- inicialização ---------- */
 function renderAll() { renderPage() }

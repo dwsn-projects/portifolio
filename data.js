@@ -1,7 +1,7 @@
 /* =====================================================================
    DATA.JS  ·  TODO O CONTEÚDO DO SITE MORA AQUI
    Edite os textos, salve e faça o deploy de novo. Nada mais precisa mudar.
-   Dica: no site publicado, Ctrl+Shift+E abre o editor protegido por senha.
+   Dica: para editar por formulários, acesse seu-site.vercel.app/admin (protegido por senha).
    Em textos, *palavra entre asteriscos* vira destaque colorido.
    ===================================================================== */
 window.PORTFOLIO = {
