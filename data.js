@@ -13,13 +13,13 @@ window.PORTFOLIO = {
     since: 2022,                       // ano em que começou na área fiscal (calcula "anos de experiência")
     status: "Vagas CLT",
     tagline: "Em busca da primeira vaga como Analista de Dados.",
-    bio: "Mais de 4 anos com dados fiscais e SAP. Estudando SQL, Power BI e Python.",
+    about: "Sou analista fiscal e key-user de SAP MM na Web Nordeste (Petróleo e Gás), em Salvador. Sou formado em Ciências Contábeis pela UNIFACS e, desde 2022, trabalho com obrigações fiscais, SAP ECC e SPED.\n\nNo dia a dia, construo ferramentas em Python para automatizar conferências fiscais. Agora estou estudando SQL e Power BI para migrar para a área de dados.",
     target: {
       role: "Analista de Dados",
       stack: ["SQL", "Power BI", "Excel", "Python"],
       where: "Salvador, BA · presencial, híbrido ou remoto"
     },
-    cv: "",                            // opcional: "curriculo.pdf" (coloque o arquivo na pasta). Vazio = gera PDF desta página
+    cv: "",                            // opcional: "curriculo.pdf" (coloque o arquivo na pasta). Vazio = botão "Salvar em PDF" na página Sobre
     photo: "",                         // opcional: "foto.jpg" ou URL
     email: "",                         // ex.: "voce@email.com"
     github: "",                        // ex.: "https://github.com/seu-usuario"
@@ -27,22 +27,9 @@ window.PORTFOLIO = {
     whatsapp: ""                       // só números com DDI, ex.: "5571999999999"
   },
 
-  /* Por que contratar: 3 cartões + etapas do seu método */
-  value: [
-    { t: "Conheço de onde vêm os dados.", x: "Trabalho com SPED, NF-e e SAP no dia a dia, então sei como os números são gerados e onde costumam dar problema." },
-    { t: "Automatizo o que é repetitivo.", x: "Uso Python para extrair, cruzar e conferir dados, em vez de fazer tudo na mão em planilhas." },
-    { t: "Explico de forma simples.", x: "Gosto de transformar números em respostas claras para quem não é da área de dados." }
-  ],
-
-  /* Case de análise (calculado ao vivo no navegador com dados fictícios de demonstração) */
-  case: {
-    title: "Onde está o ICMS das notas fiscais?",
-    question: "Pergunta: quais fornecedores e estados concentram o ICMS das notas de entrada, e por onde a conferência deve começar?",
-    note: "Dados fictícios, criados só para demonstração."
-  },
-
   /* Projetos. Para adicionar: copie um bloco, mude o id e preencha.
      metric (opcional): número de destaque. Ex.: { v: "−12 h", l: "por mês" }
+     learned (opcional): o que você aprendeu. gallery (opcional): prints extras.
      link / demo (opcionais): URL do repositório e do projeto no ar. */
   projects: [
     {
@@ -52,7 +39,7 @@ window.PORTFOLIO = {
       problem: "Montar o Livro Registro de Entradas manualmente a partir do SPED é lento e sujeito a erro.",
       method: "Parser do arquivo SPED EFD em Python, com regras de DIFAL, gerando os livros fiscais automaticamente.",
       result: "Conferência fiscal padronizada e repetível, com menos retrabalho manual.",
-      metric: { v: "", l: "" }, link: "", demo: ""
+      metric: { v: "", l: "" }, learned: "", gallery: [], link: "", demo: ""
     },
     {
       id: 2, area: "Dados fiscais", featured: true,
@@ -61,7 +48,7 @@ window.PORTFOLIO = {
       problem: "Cruzar notas recebidas na SEFAZ com o extrato bancário consome tempo e esconde divergências.",
       method: "Leitura dos XMLs de NF-e e do extrato OFX, com cruzamento automático por valor e data, nos moldes de um conciliador de ERP.",
       result: "Divergências visíveis em uma única tela, em vez de caçadas linha a linha.",
-      metric: { v: "", l: "" }, link: "", demo: ""
+      metric: { v: "", l: "" }, learned: "", gallery: [], link: "", demo: ""
     },
     {
       id: 3, area: "Automação",
@@ -70,7 +57,7 @@ window.PORTFOLIO = {
       problem: "A logística precisava consolidar romaneios e rotas todos os dias de forma manual.",
       method: "Script que integra o GKO Frete e o Google Maps para montar o romaneio diário.",
       result: "Rotina diária automatizada.",
-      metric: { v: "", l: "" }, link: "", demo: ""
+      metric: { v: "", l: "" }, learned: "", gallery: [], link: "", demo: ""
     },
     {
       id: 4, area: "Análise de dados",
@@ -79,7 +66,7 @@ window.PORTFOLIO = {
       problem: "Acompanhar anúncios de carros usados na Bahia exige buscas repetidas.",
       method: "App de arquivo único que consulta a API do Mercado Livre e monitora os anúncios do estado.",
       result: "Monitoramento de mercado em um painel simples.",
-      metric: { v: "", l: "" }, link: "", demo: ""
+      metric: { v: "", l: "" }, learned: "", gallery: [], link: "", demo: ""
     },
     {
       id: 5, area: "Sistemas",
@@ -88,7 +75,7 @@ window.PORTFOLIO = {
       problem: "Controlar estoque, caixa e comandas de mesas em um só sistema.",
       method: "Sistema em Flask com estoque, PDV e comandas (mesas 1 a 200).",
       result: "Operação de salão e estoque integrados.",
-      metric: { v: "", l: "" }, link: "", demo: ""
+      metric: { v: "", l: "" }, learned: "", gallery: [], link: "", demo: ""
     }
   ],
 
@@ -105,9 +92,13 @@ window.PORTFOLIO = {
     { date: "2026-11-25", text: "Melhorei o parser de SPED para tratar registros de DIFAL.", tags: ["Python", "SPED EFD"], exemplo: true }
   ],
 
+  /* Experiência e formação, da mais recente para a mais antiga */
   timeline: [
-    { when: "2022", title: "Ciências Contábeis", text: "Formado pela UNIFACS." },
+    { when: "Hoje", title: "Rumo a Analista de Dados", text: "Construindo ferramentas em Python, estudando SQL e Power BI e registrando o que aprendo." },
     { when: "2022 a hoje", title: "Analista Fiscal e Key-User SAP MM", text: "Web Nordeste (Petróleo e Gás), Salvador. Obrigações fiscais, SAP ECC e SPED no dia a dia." },
-    { when: "Hoje", title: "Rumo a Analista de Dados", text: "Construindo ferramentas em Python, estudando SQL e Power BI e registrando o que aprendo." }
-  ]
+    { when: "2022", title: "Ciências Contábeis", text: "Formado pela UNIFACS." }
+  ],
+
+  /* Cursos e certificados. Ex.: { year: "2026", name: "SQL para análise de dados", org: "Alura" } */
+  courses: []
 };

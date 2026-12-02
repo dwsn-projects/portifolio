@@ -2,7 +2,7 @@
 Site estático + funções de API (`/api`). Todo o conteúdo fica em `data.js`.
 
 ## Editar (só você)
-Acesse **seu-site.vercel.app/admin**, entre com a senha e edite por formulários, com pré-visualização ao vivo (computador e celular). Foto, **imagem (print) de cada projeto**, habilidades, diário, tudo.
+Acesse **seu-site.vercel.app/admin**, entre com a senha e edite por formulários, com pré-visualização ao vivo (computador e celular). Foto, **print de cada projeto (mais telas extras)**, cursos, trajetória, habilidades, tudo. A pré-visualização tem um seletor para ver Início, Sobre e cada página de projeto.
 
 **Privacidade:** o site público não contém o editor. O código do editor só é enviado pelo servidor depois que a senha é validada, e só quem tem a senha consegue publicar. A página `/admin` não aparece em buscadores. Use uma senha longa (12+ caracteres): há limite de tentativas por IP, mas a senha forte é a proteção principal.
 
@@ -18,3 +18,10 @@ Depois faça **Redeploy**. Sem `GITHUB_TOKEN`/`GITHUB_REPO` o editor funciona, m
 
 ## Editar à mão
 Altere `data.js` e faça deploy. Preencha `metric`, `link` e `demo` dos projetos e troque os registros `exemplo: true` do diário.
+
+## Páginas
+- `/` início: quem sou, projetos, habilidades, cursos, contato
+- `/sobre` página dedicada, com experiência em linha do tempo e currículo
+- `/projetos/nome-do-projeto` uma página por projeto (o endereço vem do título)
+
+**Currículo:** coloque `curriculo.pdf` na raiz do repositório e preencha "Currículo" na aba *Vaga e currículo*. Sem arquivo, a página Sobre mostra o botão "Salvar currículo em PDF".

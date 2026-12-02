@@ -1,5 +1,11 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/projetos/:slug", "destination": "/projeto.html" }
+  ],
+  "redirects": [
+    { "source": "/projetos", "destination": "/#projetos", "permanent": false }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },
