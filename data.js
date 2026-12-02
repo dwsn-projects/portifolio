@@ -8,12 +8,12 @@ window.PORTFOLIO = {
 
   me: {
     name: "Dêivisson Nunes",
-    role: "Analista de Dados · Fiscal & SAP",
+    role: "Analista Fiscal e Key-User SAP MM",
     city: "Salvador, Bahia",
     since: 2022,                       // ano em que começou na área fiscal (calcula "anos de experiência")
-    status: "Disponível para vagas CLT · Analista de Dados",
-    tagline: "Analista de dados com experiência em *fiscal e SAP*.",
-    bio: "Há mais de 4 anos trabalho com dados fiscais e SAP em Salvador. Hoje uso SQL, Power BI, Excel e Python para organizar informações e ajudar a tomar decisões. Estou em busca da minha vaga como Analista de Dados.",
+    status: "Vagas CLT",
+    tagline: "Em busca da primeira vaga como Analista de Dados.",
+    bio: "Mais de 4 anos com dados fiscais e SAP. Estudando SQL, Power BI e Python.",
     target: {
       role: "Analista de Dados",
       stack: ["SQL", "Power BI", "Excel", "Python"],
@@ -29,14 +29,14 @@ window.PORTFOLIO = {
 
   /* Por que contratar: 3 cartões + etapas do seu método */
   value: [
-    { t: "Conheço o dado de origem", x: "Anos com SPED, NF-e e SAP: sei de onde o número vem e como conferir se ele está certo antes de analisar." },
-    { t: "Automatizo tarefas repetitivas", x: "Uso Python para extrair, cruzar e conferir dados, no lugar de planilha manual. Menos retrabalho, mais tempo para analisar." },
-    { t: "Explico de forma simples", x: "Transformo números em respostas claras e visuais, para quem precisa decidir e não é da área de dados." }
+    { t: "Conheço de onde vêm os dados.", x: "Trabalho com SPED, NF-e e SAP no dia a dia, então sei como os números são gerados e onde costumam dar problema." },
+    { t: "Automatizo o que é repetitivo.", x: "Uso Python para extrair, cruzar e conferir dados, em vez de fazer tudo na mão em planilhas." },
+    { t: "Explico de forma simples.", x: "Gosto de transformar números em respostas claras para quem não é da área de dados." }
   ],
 
   /* Case de análise (calculado ao vivo no navegador com dados fictícios de demonstração) */
   case: {
-    title: "Onde está o ICMS das *notas fiscais*?",
+    title: "Onde está o ICMS das notas fiscais?",
     question: "Pergunta: quais fornecedores e estados concentram o ICMS das notas de entrada, e por onde a conferência deve começar?",
     note: "Dados fictícios, criados só para demonstração."
   },
@@ -108,6 +108,6 @@ window.PORTFOLIO = {
   timeline: [
     { when: "2022", title: "Ciências Contábeis", text: "Formado pela UNIFACS." },
     { when: "2022 a hoje", title: "Analista Fiscal e Key-User SAP MM", text: "Web Nordeste (Petróleo e Gás), Salvador. Obrigações fiscais, SAP ECC e SPED no dia a dia." },
-    { when: "Hoje", title: "Rumo a Analista de Dados", text: "Construindo ferramentas em Python, estudando SQL e Power BI e aprendendo em público todos os dias." }
+    { when: "Hoje", title: "Rumo a Analista de Dados", text: "Construindo ferramentas em Python, estudando SQL e Power BI e registrando o que aprendo." }
   ]
 };

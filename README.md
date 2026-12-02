@@ -2,7 +2,7 @@
 Site estático + funções de API (`/api`). Todo o conteúdo fica em `data.js`.
 
 ## Editar (só você)
-Acesse **seu-site.vercel.app/admin**, entre com a senha e edite por formulários, com pré-visualização ao vivo (computador e celular). Foto, projetos, habilidades, diário, tudo.
+Acesse **seu-site.vercel.app/admin**, entre com a senha e edite por formulários, com pré-visualização ao vivo (computador e celular). Foto, **imagem (print) de cada projeto**, habilidades, diário, tudo.
 
 **Privacidade:** o site público não contém o editor. O código do editor só é enviado pelo servidor depois que a senha é validada, e só quem tem a senha consegue publicar. A página `/admin` não aparece em buscadores. Use uma senha longa (12+ caracteres): há limite de tentativas por IP, mas a senha forte é a proteção principal.
 

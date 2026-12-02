@@ -1,0 +1,21 @@
+:root{--bg:#f6f7f9;--s1:#fff;--s2:#f1f3f6;--ink:#1f2933;--mut:#5f6c7b;--line:#dfe3e8;--ac:#1d4ed8;--ac2:#1d4ed8;--bad:#b91c1c;--f2:'IBM Plex Sans',system-ui,sans-serif;--fm:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--f2)}
+a{color:var(--ac)}
+.mut{color:var(--mut)}.sm{font-size:13px}
+[hidden]{display:none!important}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btn{background:var(--ac);color:#fff;border:1px solid var(--ac);border-radius:8px;padding:9px 16px;cursor:pointer;font:500 15px var(--f2);text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--s1);color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--ac)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.chip{border:1px solid var(--line);background:var(--s1);border-radius:7px;padding:4px 11px;cursor:pointer;font-size:13px}
+.chip:hover{border-color:var(--ac)}.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.sl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+select,input,textarea{background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+code{font:500 12px var(--fm);background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-14px);opacity:0;pointer-events:none;z-index:90;background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;transition:.3s}.toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:1px solid var(--line);border-radius:12px;max-width:640px;width:calc(100% - 28px);background:var(--s1);color:var(--ink);padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(15,23,42,.45)}

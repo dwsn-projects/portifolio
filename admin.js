@@ -1,7 +1,6 @@
 (() => {
 const $ = s => document.querySelector(s);
 const ses = { get(k) { try { return sessionStorage.getItem(k) } catch { return null } }, set(k, v) { try { sessionStorage.setItem(k, v) } catch {} }, del(k) { try { sessionStorage.removeItem(k) } catch {} } };
-try { const t = localStorage.getItem("pf:theme") || (matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark"); document.documentElement.dataset.theme = t } catch {}
 const loginHTML = $("#app").innerHTML;
 function showLogin(msg) { $("#app").innerHTML = loginHTML; document.body.classList.remove("editing"); bind(); if (msg) $("#lgErr").textContent = msg }
 function logout(msg) { ses.del("pf:tok"); showLogin(msg) }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" >
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,12 +7,11 @@
 <title>Área do dono</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<style>body{min-height:100vh;display:grid;place-items:center;padding:20px}body.editing{display:block;padding:0;place-items:normal}#app{width:100%}.login{width:min(380px,100%);padding:28px}.login h1{font:700 24px var(--f2);margin:0 0 6px}.login p{margin:0 0 6px}</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<style>body{min-height:100vh;display:grid;place-items:center;padding:20px}body.editing{display:block;padding:0;place-items:normal}#app{width:100%}.login{width:min(380px,100%);padding:28px}.login h1{font:600 22px var(--f2);margin:0 0 6px}.login p{margin:0 0 6px}</style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><b></b></div>
 <div id="app"><form class="card login" id="lgF"><h1>Área do dono</h1><p class="mut sm">Digite a senha de edição.</p><input id="lgPw" type="password" autocomplete="current-password" aria-label="Senha" required autofocus><div class="mut sm" id="lgErr" style="color:var(--bad);min-height:20px;margin-top:8px"></div><div class="row"><button class="btn" type="submit">Entrar</button><a class="btn ghost" href="/">Voltar ao site</a></div></form></div>
 <script src="data.js"></script>
 <script src="admin.js"></script>

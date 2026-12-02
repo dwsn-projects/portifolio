@@ -1,101 +1,33 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dêivisson Nunes · Analista de Dados</title>
-<meta name="description" content="Analista de Dados com 4+ anos em dados fiscais e SAP. SQL, Power BI, Excel e Python. Veja projetos, um exemplo de análise e como entrar em contato.">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="description" content="Dêivisson Nunes, Analista Fiscal e Key-User SAP MM em Salvador, em busca da primeira vaga como Analista de Dados. Projetos, habilidades e contato.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Dêivisson Nunes · Analista de Dados">
-<meta property="og:description" content="Projetos, exemplo de análise e contato.">
+<meta property="og:description" content="Projetos, habilidades e contato.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><b></b></div>
-<a class="skip" href="#projetos">Pular para o conteúdo</a>
-
-<header class="nav" id="navbar">
-  <a class="brand" href="#inicio" data-go="inicio"><span class="mono">D</span><span id="brandName">Dêivisson</span></a>
-  <nav id="navLinks" aria-label="Seções"></nav>
-  <div class="nav-act">
-    <button class="pill sq" id="thm" aria-label="Alternar tema claro ou escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
-  </div>
-</header>
-
-<main>
-  <section id="inicio" class="hero wrap"></section>
-
-  <section id="sobre" class="wrap sec">
-    <div class="sh rv"><span class="kick">Sobre mim</span><h2>O que eu <em>entrego</em></h2><p>Três coisas que eu faço bem e que ajudam qualquer time de dados.</p></div>
-    <div class="trio" id="valBento"></div>
-    <div class="sub rv">Minha trajetória</div>
-    <div class="trio" id="tl"></div>
-  </section>
-
-  <section id="projetos" class="wrap sec">
-    <div class="sh rv"><span class="kick">Projetos</span><h2>Coisas que eu <em>construí</em></h2><p>Clique em um projeto para ver o problema, o que eu fiz e o resultado.</p></div>
-    <div class="filters rv"><div class="sl" id="sArea" role="group" aria-label="Filtrar por área"></div></div>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <section id="habilidades" class="wrap sec">
-    <div class="sh rv"><span class="kick">Habilidades</span><h2>O que eu <em>uso</em></h2><p>Nível de 0 a 100, avaliado por mim com honestidade.</p></div>
-    <div class="bento">
-      <div class="card rv wide"><h3>Ferramentas</h3><div id="skT"></div></div>
-      <div class="card rv wide"><h3>Fiscal e sistemas</h3><div id="skF"></div></div>
-    </div>
-  </section>
-
-  <section id="analise" class="wrap sec" hidden>
-    <div class="sh rv"><span class="kick">Exemplo de análise</span><h2 id="caseT"></h2><p id="caseQ"></p></div>
-    <div class="bento" id="caseB"></div>
-    <p class="mut sm" id="caseN"></p>
-    <div class="sub rv">Como eu consulto os dados (SQL)</div>
-    <div class="card rv sqlbox">
-      <div class="sl" id="sqlTabs" role="group" aria-label="Consultas"></div>
-      <div class="sqlhead"><span class="mono mut sm">consulta.sql</span><button class="btn sm" id="sqlRun">▶ Executar</button></div>
-      <pre class="sqlcode" id="sqlCode" aria-label="Código SQL"></pre>
-      <div class="sqlmeta" id="sqlMeta" aria-live="polite"></div>
-      <div class="tbl" id="sqlOut"></div>
-    </div>
-    <p class="mut sm" style="margin-top:12px">As consultas são escritas em SQL padrão. Aqui o resultado é calculado no navegador, com a lógica equivalente.</p>
-  </section>
-
-  <section id="evolucao" class="wrap sec">
-    <div class="sh rv"><span class="kick">Evolução</span><h2>Aprendendo <em>todo dia</em></h2><p>Cada quadrado é um dia em que estudei ou entreguei algo.</p></div>
-    <div class="bento">
-      <div class="card rv wide"><h3>Últimas 26 semanas</h3><div id="heat" class="heat"></div><div class="heat-foot"><div id="streak" class="streak"></div><div class="scale">menos <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i> mais</div></div></div>
-      <div class="card rv wide"><h3>Últimos registros</h3><div id="feed" class="feed"></div></div>
-    </div>
-  </section>
-
-  <section id="contato" class="wrap sec">
-    <div class="sh rv"><span class="kick">Contato</span><h2>Vamos <em>conversar?</em></h2><p id="cSub"></p></div>
-    <div class="bento">
-      <div class="card rv wide"><h3>Fale comigo</h3><div class="row" id="links" style="margin-top:0"></div><p class="mut" id="cLoc" style="margin-bottom:0"></p><div class="row"><button class="btn ghost" id="pdf">Baixar currículo (PDF)</button></div></div>
-      <div class="card rv wide">
-        <form id="frm"><h3>Ou mande uma mensagem</h3>
-          <label for="fn">Seu nome</label><input id="fn" required autocomplete="name">
-          <label for="fe">Empresa ou vaga</label><input id="fe">
-          <label for="fm">Mensagem</label><textarea id="fm" rows="3" required></textarea>
-          <div class="row"><button class="btn" type="submit">Enviar por e-mail</button></div>
-        </form>
-      </div>
-    </div>
-  </section>
+<header class="top"><div class="inner"><a class="name" href="#topo" id="brandName"></a><nav id="navLinks" aria-label="Seções"></nav></div></header>
+<main class="page">
+  <section id="topo" class="intro"></section>
+  <section id="projetos"></section>
+  <section id="habilidades"></section>
+  <section id="trajetoria"></section>
+  <section id="analise"></section>
+  <section id="estudos"></section>
+  <section id="contato"></section>
 </main>
-
-<footer class="foot wrap"><span id="fYear"></span><span class="mut">Feito com HTML, CSS e JavaScript</span></footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog id="dlg"><div id="dBody"></div><div class="row"><button class="btn" id="dClose">Fechar</button></div></dialog>
-
-
+<footer class="foot"><span id="fYear"></span></footer>
+<dialog id="dlg"><div id="dBody"></div><div class="btns"><button class="btn" id="dClose">Fechar</button></div></dialog>
 <noscript><p style="padding:24px;text-align:center">Este portfólio precisa de JavaScript para exibir o conteúdo.</p></noscript>
 <script src="data.js"></script>
 <script src="app.js"></script>
