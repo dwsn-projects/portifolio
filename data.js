@@ -11,9 +11,9 @@ window.PORTFOLIO = {
     role: "Analista de Dados · Fiscal & SAP",
     city: "Salvador, Bahia",
     since: 2022,                       // ano em que começou na área fiscal (calcula "anos de experiência")
-    status: "Em transição para Análise de Dados · aberto a vagas CLT",
-    tagline: "Analista de dados que *conhece a origem do número*.",
-    bio: "Há mais de 4 anos trabalho com SPED, NF-e e SAP ECC em Salvador. Hoje transformo esse conhecimento em análise de dados: SQL, Power BI, Excel e Python para limpar, cruzar e explicar informação. Procuro minha posição como Analista de Dados.",
+    status: "Disponível para vagas CLT · Analista de Dados",
+    tagline: "Analista de dados com experiência em *fiscal e SAP*.",
+    bio: "Há mais de 4 anos trabalho com dados fiscais e SAP em Salvador. Hoje uso SQL, Power BI, Excel e Python para organizar informações e ajudar a tomar decisões. Estou em busca da minha vaga como Analista de Dados.",
     target: {
       role: "Analista de Dados",
       stack: ["SQL", "Power BI", "Excel", "Python"],
@@ -27,27 +27,18 @@ window.PORTFOLIO = {
     whatsapp: ""                       // só números com DDI, ex.: "5571999999999"
   },
 
-  /* Frases que "digitam" no terminal do início */
-  typed: [
-    "SELECT fornecedor, SUM(icms) FROM notas GROUP BY 1 ORDER BY 2 DESC;",
-    "python sped_parser.py --livro entradas --difal on",
-    "conciliar(xml_nfe, extrato_ofx)  # divergências em uma tela",
-    "git commit -m \"aprendi algo novo hoje\""
-  ],
-
   /* Por que contratar: 3 cartões + etapas do seu método */
   value: [
-    { t: "Conheço a origem do dado", x: "Anos com SPED, NF-e e SAP: sei de onde o número vem, por que ele quebra e como validar antes de analisar." },
-    { t: "Automatizo o repetitivo", x: "Python para extrair, cruzar e conferir, no lugar de planilha manual. Menos retrabalho, mais tempo para analisar." },
-    { t: "Explico para decidir", x: "Insights objetivos e visuais, pensados para quem precisa agir, não só para quem entende de dados." }
+    { t: "Conheço o dado de origem", x: "Anos com SPED, NF-e e SAP: sei de onde o número vem e como conferir se ele está certo antes de analisar." },
+    { t: "Automatizo tarefas repetitivas", x: "Uso Python para extrair, cruzar e conferir dados, no lugar de planilha manual. Menos retrabalho, mais tempo para analisar." },
+    { t: "Explico de forma simples", x: "Transformo números em respostas claras e visuais, para quem precisa decidir e não é da área de dados." }
   ],
-  process: ["Entender a pergunta de negócio", "Extrair e validar os dados", "Limpar e modelar", "Analisar e visualizar", "Recomendar a ação"],
 
   /* Case de análise (calculado ao vivo no navegador com dados fictícios de demonstração) */
   case: {
-    title: "Onde está o ICMS das minhas notas?",
-    question: "Quais fornecedores e estados concentram o ICMS das notas de entrada, e por onde a conferência fiscal deveria começar?",
-    note: "Dados fictícios gerados para demonstração. A mesma análise roda com um CSV real no Laboratório, logo abaixo."
+    title: "Onde está o ICMS das *notas fiscais*?",
+    question: "Pergunta: quais fornecedores e estados concentram o ICMS das notas de entrada, e por onde a conferência deve começar?",
+    note: "Dados fictícios, criados só para demonstração."
   },
 
   /* Projetos. Para adicionar: copie um bloco, mude o id e preencha.
@@ -104,8 +95,7 @@ window.PORTFOLIO = {
   /* Habilidades (autoavaliação de 0 a 100) */
   skills: {
     tools: [["Excel", 90], ["Python", 88], ["SAP ECC", 85], ["SQL", 72], ["Power BI", 70], ["Flask", 68], ["API Google Maps", 65], ["JavaScript", 60]],
-    fiscal: [["SPED EFD", 90], ["NF-e / XML", 88], ["DIFAL", 85], ["OFX", 70]],
-    radar: [["Dados fiscais", 92], ["Excel", 90], ["SAP", 85], ["Python", 85], ["Automação", 82], ["SQL", 72], ["BI", 70]]
+    fiscal: [["SPED EFD", 90], ["NF-e / XML", 88], ["DIFAL", 85], ["OFX", 70]]
   },
 
   /* Diário de evolução. Troque os exemplos pelos seus (apague "exemplo: true"). Data: AAAA-MM-DD */
@@ -119,16 +109,5 @@ window.PORTFOLIO = {
     { when: "2022", title: "Ciências Contábeis", text: "Formado pela UNIFACS." },
     { when: "2022 a hoje", title: "Analista Fiscal e Key-User SAP MM", text: "Web Nordeste (Petróleo e Gás), Salvador. Obrigações fiscais, SAP ECC e SPED no dia a dia." },
     { when: "Hoje", title: "Rumo a Analista de Dados", text: "Construindo ferramentas em Python, estudando SQL e Power BI e aprendendo em público todos os dias." }
-  ],
-
-  /* Tour guiado para recrutadores: [id da seção, texto] */
-  tour: [
-    ["inicio", "Olá! Sou o Dêivisson, e busco minha vaga como Analista de Dados."],
-    ["valor", "Meu diferencial: eu conheço o dado de origem e sei explicá-lo."],
-    ["case", "Um exemplo de análise completa: pergunta, dados, insight e recomendação."],
-    ["projetos", "Projetos reais. Clique nos gráficos para filtrar e abra um card para ver o detalhe."],
-    ["evolucao", "Minha evolução diária, registrada em público."],
-    ["lab", "Teste o laboratório: suba um CSV e veja insights em segundos."],
-    ["contato", "Gostou? Fale comigo ou baixe meu currículo."]
   ]
 };

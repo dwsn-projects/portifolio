@@ -21,5 +21,5 @@ Sem essas variáveis o editor ainda serve para visualizar, e "Baixar data.js" ge
 ## Editar à mão
 Altere `data.js` e faça deploy. Preencha `metric`, `link` e `demo` dos projetos e troque os registros `exemplo: true` do diário.
 
-## Atalhos
-Ctrl/Cmd+K: busca e comandos.
+## Atalho do editor
+Ctrl/Cmd+Shift+E (ou 5 cliques no © do rodapé).
