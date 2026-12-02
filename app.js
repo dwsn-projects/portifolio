@@ -161,7 +161,7 @@ document.addEventListener("click", e => {
 function openProject(id) {
   const p = D.projects.find(x => x.id === id); if (!p) return;
   const links = [p.demo && ["Ver no ar", p.demo], p.link && ["Ver código", p.link]].filter(Boolean);
-  $("#dBody").innerHTML = `<span class="area">${esc(p.area)}</span><h2 style="margin:6px 0 18px;font:400 34px var(--fs)">${esc(p.title)}</h2>
+  $("#dBody").innerHTML = `<span class="area">${esc(p.area)}</span><h2 style="margin:6px 0 18px;font:700 28px var(--f2);letter-spacing:-.02em">${esc(p.title)}</h2>
     ${p.metric && p.metric.v ? `<div class="metric" style="margin-bottom:14px">${esc(p.metric.v)}<small>${esc(p.metric.l)}</small></div>` : ""}
     <dl><div><dt>Problema</dt><dd>${esc(p.problem)}</dd></div><div><dt>O que eu fiz</dt><dd>${esc(p.method)}</dd></div><div><dt>Resultado</dt><dd>${esc(p.result)}</dd></div><div><dt>Ferramentas</dt><dd class="tg">${p.tools.map(t => `<span>${esc(t)}</span>`).join("")}</dd></div></dl>
     ${links.length ? `<div class="row">${links.map(([n, u]) => `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}</div>` : ""}`;
@@ -212,7 +212,7 @@ function fld(p, l, o = {}) {
 }
 const skillRows = g => `<div class="grp">${(D.skills[g] || []).map((r, i) => `<div class="pair"><input data-p="skills.${g}.${i}.0" data-k="text" value="${esc(r[0])}" aria-label="Nome"><input data-p="skills.${g}.${i}.1" data-k="num" type="number" min="0" max="100" value="${+r[1] || 0}" aria-label="Nível"><button class="pill sq" data-act="del-skill" data-g="${g}" data-i="${i}" aria-label="Remover">✕</button></div>`).join("")}<button class="btn ghost sm" data-act="add-skill" data-g="${g}">+ Adicionar</button></div>`;
 const TAB = {
-  perfil: () => fld("me.name", "Nome") + fld("me.role", "Cargo / subtítulo") + fld("me.city", "Cidade") + fld("me.since", "Ano de início na área", { type: "number" }) + fld("me.status", "Status (aparece no topo)") + fld("me.tagline", "Frase principal (use *asteriscos* para destacar)") + fld("me.bio", "Sobre você", { ta: 1, rows: 4 }) + fld("me.photo", "Foto (arquivo ou URL)", { ph: "foto.jpg" }) + fld("me.email", "E-mail") + fld("me.github", "GitHub (URL)") + fld("me.linkedin", "LinkedIn (URL)") + fld("me.whatsapp", "WhatsApp (só números, com 55)"),
+  perfil: () => fld("me.name", "Nome") + fld("me.role", "Cargo / subtítulo") + fld("me.city", "Cidade") + fld("me.since", "Ano de início na área", { type: "number" }) + fld("me.status", "Status (aparece no topo)") + fld("me.tagline", "Frase principal (use *asteriscos* para destacar)") + fld("me.bio", "Sobre você", { ta: 1, rows: 4 }) + `<div class="photo-ed"><div class="ph-prev">${D.me.photo ? `<img src="${esc(D.me.photo)}" alt="Foto atual">` : "Sem foto"}</div><div><input type="file" id="phFile" accept="image/*" hidden><button class="btn sm" data-act="pick-photo">Escolher foto</button> <button class="btn ghost sm" data-act="del-photo">Remover</button><p class="mut sm" style="margin:8px 0 0">Use uma foto de rosto. Ela é recortada em quadrado e reduzida automaticamente.</p></div></div>` + fld("me.email", "E-mail") + fld("me.github", "GitHub (URL)") + fld("me.linkedin", "LinkedIn (URL)") + fld("me.whatsapp", "WhatsApp (só números, com 55)"),
   projetos: () => D.projects.map((p, i) => `<details class="it-ed"><summary>${esc(p.title || "Sem título")}</summary>${fld(`projects.${i}.title`, "Título")}${fld(`projects.${i}.area`, "Área")}${fld(`projects.${i}.tools`, "Tecnologias (separe por vírgula)", { k: "list" })}${fld(`projects.${i}.problem`, "Problema", { ta: 1 })}${fld(`projects.${i}.method`, "Método", { ta: 1 })}${fld(`projects.${i}.result`, "Resultado", { ta: 1 })}<div class="two">${fld(`projects.${i}.metric.v`, "Número de destaque", { ph: "−12 h" })}${fld(`projects.${i}.metric.l`, "Legenda", { ph: "por mês" })}</div>${fld(`projects.${i}.link`, "Link do código")}${fld(`projects.${i}.demo`, "Link do projeto no ar")}${fld(`projects.${i}.featured`, "Marcar como destaque", { k: "bool" })}<button class="btn ghost sm" data-act="del-project" data-i="${i}">Remover projeto</button></details>`).join("") + `<button class="btn sm" data-act="add-project">+ Novo projeto</button>`,
   skills: () => `<h4>Ferramentas</h4>${skillRows("tools")}<h4>Domínio fiscal</h4>${skillRows("fiscal")}`,
   diario: () => `<div class="addbox"><b>Novo registro</b><div class="two"><label class="fl"><span>Data</span><input type="date" id="dDate" value="${dkey(new Date())}"></label><label class="fl"><span>Tags</span><input id="dTags" placeholder="SQL, Python"></label></div><textarea id="dText" rows="2" placeholder="O que você estudou ou entregou hoje?"></textarea><button class="btn sm" data-act="add-diary">Adicionar ao diário</button></div>` + D.diary.map((e, i) => `<details class="it-ed"><summary>${esc(e.date)} · ${esc((e.text || "").slice(0, 40))}</summary>${fld(`diary.${i}.date`, "Data", { type: "date" })}${fld(`diary.${i}.text`, "Texto", { ta: 1 })}${fld(`diary.${i}.tags`, "Tags", { k: "list" })}${fld(`diary.${i}.exemplo`, "É um exemplo (mostra selo 'exemplo')", { k: "bool" })}<button class="btn ghost sm" data-act="del-diary" data-i="${i}">Remover</button></details>`).join(""),
@@ -249,6 +249,8 @@ ed.addEventListener("click", e => {
   else if (a === "del-skill") D.skills[g].splice(i, 1);
   else if (a === "add-diary") { const text = $("#dText").value.trim(); if (!text) { $("#edErr").textContent = "Escreva o texto do registro."; return } D.diary.unshift({ date: $("#dDate").value || dkey(new Date()), text, tags: $("#dTags").value.split(",").map(x => x.trim()).filter(Boolean) }); toast("Registro adicionado.") }
   else if (a === "del-diary") D.diary.splice(i, 1);
+  else if (a === "pick-photo") { $("#phFile").click(); return }
+  else if (a === "del-photo") D.me.photo = "";
   else if (a === "add-val") D.value.push({ t: "Novo diferencial", x: "" });
   else if (a === "del-val") D.value.splice(i, 1);
   else if (a === "add-tl") D.timeline.push({ when: "Ano", title: "Nova etapa", text: "" });
@@ -259,7 +261,20 @@ ed.addEventListener("click", e => {
   $("#edErr").textContent = ""; persist(); renderAll(); edRender();
   if (open >= 0) { const d = ed.querySelectorAll("details")[Math.min(open, ed.querySelectorAll("details").length - 1)]; if (d && a.startsWith("add")) d.open = true }
 });
-$("#edBtn").onclick = openEditor; $("#edX").onclick = () => ed.hidden = true;
+function fileToAvatar(file) {
+  return new Promise((ok, no) => {
+    const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => { const S = 480, c = document.createElement("canvas"); c.width = c.height = S; const m = Math.min(im.width, im.height); c.getContext("2d").drawImage(im, (im.width - m) / 2, (im.height - m) * .25, m, m, 0, 0, S, S); ok(c.toDataURL("image/jpeg", .86)) }; im.onerror = no; im.src = r.result };
+    r.onerror = no; r.readAsDataURL(file);
+  });
+}
+ed.addEventListener("change", async e => {
+  if (e.target.id !== "phFile" || !e.target.files[0]) return;
+  try { D.me.photo = await fileToAvatar(e.target.files[0]); persist(); renderAll(); edRender(); toast("Foto atualizada. Clique em Publicar para colocar no ar.") }
+  catch { $("#edErr").textContent = "Não consegui ler essa imagem. Tente um JPG ou PNG." }
+});
+$("#edBtn").onclick = openEditor;
+$("#edHelp").onclick = () => $("#hp").showModal(); $("#hpX").onclick = () => $("#hp").close(); $("#edX").onclick = () => ed.hidden = true;
 $("#edDown").onclick = () => {
   const blob = new Blob(["window.PORTFOLIO = " + JSON.stringify(D, null, 2) + ";\n"], { type: "text/javascript" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "data.js"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -274,6 +289,7 @@ $("#edPub").onclick = async () => {
     const j = await r.json().catch(() => ({}));
     if (r.ok) { stat("Publicado! O site atualiza em cerca de 1 minuto."); toast("Publicado com sucesso.") }
     else if (r.status === 401) { ses.del("pf:tok"); stat(""); $("#edErr").textContent = "Sessão expirou. Entre de novo."; ed.hidden = true; openLogin() }
+    else if (r.status === 501) { stat(""); $("#edErr").textContent = "Falta configurar a publicação automática."; $("#hp").showModal() }
     else { stat(""); $("#edErr").textContent = j.error || "Não foi possível publicar." }
   } catch { stat(""); $("#edErr").textContent = "Sem conexão com a API." }
   b.disabled = false;

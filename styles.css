@@ -233,3 +233,25 @@ label{display:block;font-weight:600;font-size:13px;margin:14px 0 5px}label.drop{
 .pc-in::after{display:none}
 .pc-in{transform:none!important}
 @media(max-width:520px){.sk{grid-template-columns:100px 1fr 34px}}
+
+/* ===== tipografia corporativa (Inter) ===== */
+:root{--fs:'Inter',system-ui,sans-serif}
+em{font-family:inherit;font-style:normal;font-weight:inherit;color:var(--ac2)}
+.hero h1{font-weight:700;letter-spacing:-.035em;line-height:1.05;font-size:clamp(36px,5.2vw,64px)}
+.sh h2{font-weight:700;letter-spacing:-.03em;line-height:1.1;font-size:clamp(28px,3.6vw,42px)}
+.pc h2,.val h3,.tli h4,.pc-in h2{font-weight:600;letter-spacing:-.015em}
+.pc h2{font-size:20px}.val h3{font-size:19px}.tli h4{font-size:17px}.pc-in h2{font-size:22px}
+.kpi b{font-weight:700;letter-spacing:-.03em;font-size:clamp(32px,3.8vw,46px)}
+#caseB .kpi b{font-size:clamp(26px,2.8vw,34px)}
+.metric{font-weight:700;font-size:26px}
+.avatar{font:600 26px var(--f2)}
+.streak b{font:700 20px var(--f2)}
+.avatar{width:84px;height:84px;border-radius:22px}
+.pc-in h2{margin:0 0 2px}
+/* foto no editor */
+.photo-ed{display:flex;gap:14px;align-items:center;margin:6px 0 12px}
+.ph-prev{width:84px;height:84px;border-radius:22px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mut);font-size:12px;overflow:hidden;flex:none;background:var(--s2)}
+.ph-prev img{width:100%;height:100%;object-fit:cover}
+/* ajuda */
+#hp{max-width:640px}.help h3{font:700 22px var(--f2);margin-bottom:6px}.help h4{font:600 14px var(--f2);color:var(--ac2);margin:20px 0 8px}
+.help ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px}

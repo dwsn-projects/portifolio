@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -100,8 +100,17 @@
   <div class="ed-h"><b>✎ Editor</b><span class="mut sm" id="edStat"></span><button class="pill sq" id="edX" aria-label="Fechar editor">✕</button></div>
   <div class="sl" id="edTabs"></div>
   <div id="edBody" class="ed-body"></div>
-  <div class="ed-foot"><div class="ed-err" id="edErr"></div><div class="row"><button class="btn sm" id="edPub">Publicar no site</button><button class="btn ghost sm" id="edDown">Baixar data.js</button><button class="btn ghost sm" id="edReset">Descartar</button><button class="btn ghost sm" id="edOut">Sair</button></div></div>
+  <div class="ed-foot"><div class="ed-err" id="edErr"></div><div class="row"><button class="btn sm" id="edPub">Publicar no site</button><button class="btn ghost sm" id="edDown">Baixar data.js</button><button class="btn ghost sm" id="edReset">Descartar</button><button class="btn ghost sm" id="edHelp">Como publicar?</button><button class="btn ghost sm" id="edOut">Sair</button></div></div>
 </aside>
+<dialog id="hp" aria-label="Como publicar"><div class="help">
+  <h3>Como publicar suas edições</h3>
+  <h4>Caminho 1 · Sem configurar nada</h4>
+  <ol><li>Clique em <b>Baixar data.js</b> no editor.</li><li>Abra o repositório do portfólio no <b>GitHub</b> e clique em <b>Add file → Upload files</b>.</li><li>Arraste o <code>data.js</code> baixado (ele substitui o antigo) e clique em <b>Commit changes</b>.</li><li>A Vercel publica sozinha em cerca de 1 minuto.</li></ol>
+  <p class="mut sm">Se você não usa GitHub: troque o <code>data.js</code> na pasta do projeto e rode <code>npx vercel --prod</code>.</p>
+  <h4>Caminho 2 · Botão "Publicar" automático (configuração única)</h4>
+  <ol><li>No GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>. Escolha só o repositório do portfólio e dê a permissão <b>Contents: Read and write</b>. Copie o token.</li><li>Na Vercel: seu projeto → <b>Settings → Environment Variables</b>. Crie <code>GITHUB_TOKEN</code> (o token) e <code>GITHUB_REPO</code> (<code>seu-usuario/nome-do-repositorio</code>). A <code>ADMIN_PASSWORD</code> você já criou.</li><li>Em <b>Deployments</b>, clique nos três pontinhos do último deploy e em <b>Redeploy</b>.</li></ol>
+  <div class="row"><button class="btn" id="hpX">Entendi</button></div>
+</div></dialog>
 <dialog id="lg" aria-label="Entrar no editor"><form id="lgF" method="dialog"><h3 style="font-size:22px;margin-bottom:6px">Área do dono</h3><p class="mut sm">Digite a senha de edição.</p><input id="lgPw" type="password" autocomplete="current-password" aria-label="Senha" required><div class="ed-err" id="lgErr"></div><div class="row"><button class="btn sm" type="submit">Entrar</button><button class="btn ghost sm" type="button" id="lgX">Cancelar</button></div></form></dialog>
 
 <noscript><p style="padding:24px;text-align:center">Este portfólio precisa de JavaScript para exibir o conteúdo.</p></noscript>
